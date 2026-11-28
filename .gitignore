@@ -93,7 +93,7 @@ not_relevant_miscellaneous/**/pair_representation_triangle_dominance/per_protein
 
 # Overleaf
 overleaf/
-main_paper_overleaf/
+overleaf_mechanistic_analysis_evoformer/
 
 # Generated outputs
 feature_magnitudes_layer10_matrix.npy
