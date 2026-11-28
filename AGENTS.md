@@ -132,7 +132,14 @@ The known list is in the "Scripts on the old ECOD root" section of
 
 ## Overleaf
 
-Before editing anything inside the overleaf folder, please check the AGENTS.md located inside overleaf/
+There are two Overleaf folders. Both are separate git clones and are git-ignored in this repository:
+
+- `overleaf/` is the old Overleaf. It contains the files for the Workshop paper.
+- `main_paper_overleaf/` contains the files for the new paper. The Overleaf clone itself is `main_paper_overleaf/overleaf_mechanistic_analysis_evoformer/`.
+
+By default, unless I specify otherwise, assume that I am working from `main_paper_overleaf/` and that any paper edit I ask for goes there. Only edit `overleaf/` when I explicitly ask for it or for the Workshop paper.
+
+Before editing anything inside either folder, please check the AGENTS.md located inside it (`main_paper_overleaf/AGENTS.md` or `overleaf/AGENTS.md`).
 
 ## Git workflow
 
