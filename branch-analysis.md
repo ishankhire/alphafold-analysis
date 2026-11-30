@@ -2709,3 +2709,10 @@ Reran the all-layer shared-OLS transfer with `ALL_LAYER_COHORT=full`, no code ch
 Follow-up (same day): `transfer_by_stratum.py` splits the 552-protein transfer by sequence separation
 and by final structure distance from the stored shards, protein-equal, as absolute and excess
 error (job `24134288`). Table `transfer_by_stratum.csv`, figures 10-13, report section 5.
+
+## Session: 2026-11-29 — main_v5 without the triangle-violation analysis
+
+Created `overleaf_mechanistic_analysis_evoformer/main_v5.tex` and `supplemental_information_v5_body.tex`
+from main_v4 and the draft-5 supplement. All triangle-violation methods, results, null models and figures
+are removed. Text that still refers to triangle-inequality or geometric-consistency findings is kept in red
+for rewriting. Overleaf commit `2548762`.
