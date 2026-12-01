@@ -13,6 +13,7 @@ from plot_layerwise_ablation_tm_scores import (
     configure_style,
     load_cohort,
     load_tm_score_matrix,
+    normalize_protein_ids,
     validate_probe_summary,
 )
 
@@ -23,6 +24,7 @@ from scipy.stats import pearsonr
 
 
 OUTPUT_DIR = PROJECT_ROOT / "delta_files/diagnostic_experiments/ablation_decodability_v1"
+R2_PER_PROTEIN_PATH = R2_SUMMARY_PATH.with_name("r2_per_protein_values.csv")
 ABLATION_LABELS = {
     str(spec["source_stem"]): str(spec["label"]) for spec in ABLATIONS
 } | {
@@ -46,22 +48,76 @@ LAGS = range(-8, 9)
 GAP_COLOR = "#212121"
 
 
-def load_ablation_gaps() -> dict[str, np.ndarray]:
-    cohort = load_cohort()
+def load_ablation_gaps(cohort: pd.MultiIndex) -> dict[str, np.ndarray]:
     gaps = {}
     for stem in ABLATION_LABELS:
         _, fwd = load_tm_score_matrix(INPUT_DIR / f"{stem}_fwd.csv", cohort)
         _, rev = load_tm_score_matrix(INPUT_DIR / f"{stem}_rev.csv", cohort)
-        gaps[stem] = (rev - fwd).mean(axis=0)
+        gaps[stem] = rev - fwd
     return gaps
+
+
+def load_shared_linear_r2(cohort: pd.MultiIndex) -> np.ndarray:
+    scores = pd.read_csv(R2_PER_PROTEIN_PATH, dtype={"protein_id": "string"})
+    shared = scores.loc[scores["analysis_name"].eq(SHARED_LINEAR)].copy()
+    if not shared["oof_prediction_scope"].eq("heldout_proteins_all_pairs").all():
+        raise ValueError("Shared linear R² requires held-out protein predictions")
+    shared["protein_id"] = normalize_protein_ids(shared["protein_id"])
+    curves = shared.pivot(index=["source", "protein_id"], columns="layer", values="value")
+    if set(curves.index) != set(cohort) or set(curves.columns) != set(LAYERS):
+        raise ValueError("Shared linear R² must cover the frozen cohort and all layers")
+    matrix = curves.reindex(index=cohort, columns=LAYERS).to_numpy(dtype=float)
+    if not np.isfinite(matrix).all():
+        raise ValueError("Shared linear R² contains missing or nonfinite values")
+    return matrix
+
+
+def lag_slices(n_layers: int, lag: int) -> tuple[slice, slice]:
+    start = max(0, -lag)
+    stop = min(n_layers, n_layers - lag)
+    return slice(start, stop), slice(start + lag, stop + lag)
 
 
 def lagged_pearson(gap: np.ndarray, r2: np.ndarray, lag: int) -> tuple[int, float]:
     """Pair the gap at layer k with R² at k + lag, using the observed overlap."""
-    start = max(0, -lag)
-    stop = min(len(gap), len(r2) - lag)
-    r = pearsonr(gap[start:stop], r2[start + lag:stop + lag]).statistic
-    return stop - start, float(r)
+    gap_slice, r2_slice = lag_slices(len(gap), lag)
+    r = pearsonr(gap[gap_slice], r2[r2_slice]).statistic
+    return gap_slice.stop - gap_slice.start, float(r)
+
+
+def mean_protein_pearson(gaps: np.ndarray, r2: np.ndarray, lag: int) -> tuple[int, float]:
+    """Average within-protein Pearson r over proteins with variable paired curves."""
+    gap_slice, r2_slice = lag_slices(gaps.shape[1], lag)
+    x, y = gaps[:, gap_slice], r2[:, r2_slice]
+    valid = (np.ptp(x, axis=1) > 0) & (np.ptp(y, axis=1) > 0)
+    if not valid.any():
+        return 0, np.nan
+    coefficients = pearsonr(x[valid], y[valid], axis=1).statistic
+    return int(valid.sum()), float(coefficients.mean())
+
+
+def mean_protein_lag_table(gaps: dict[str, np.ndarray], r2: np.ndarray) -> pd.DataFrame:
+    rows = []
+    r2_changes = np.diff(r2, axis=1)
+    for ablation, gap in gaps.items():
+        gap_changes = np.diff(gap, axis=1)
+        for lag in LAGS:
+            n_levels, level_r = mean_protein_pearson(gap, r2, lag)
+            n_changes, change_r = mean_protein_pearson(gap_changes, r2_changes, lag)
+            rows.append({
+                "ablation_stem": ablation,
+                "ablation_label": ABLATION_LABELS[ablation],
+                "analysis_name": SHARED_LINEAR,
+                "r2_lag_layers": lag,
+                "n_layers": len(LAYERS) - abs(lag),
+                "n_changes": len(LAYERS) - 1 - abs(lag),
+                "n_proteins_total": len(gap),
+                "n_proteins_level": n_levels,
+                "n_proteins_change": n_changes,
+                "level_pearson_r": level_r,
+                "change_pearson_r": change_r,
+            })
+    return pd.DataFrame(rows)
 
 
 def correlations(
@@ -121,6 +177,7 @@ def plot_ablation_decodability(
     r2: np.ndarray,
     lag_table: pd.DataFrame,
     output_dir: Path,
+    correlation_label: str = "Pearson r",
 ) -> None:
     figure, (levels, changes, level_lags, change_lags) = plt.subplots(
         4, 1, figsize=(9.5, 13.2), layout="constrained"
@@ -176,7 +233,7 @@ def plot_ablation_decodability(
         axis.set(
             title=title,
             xlabel=r"$R^2$ lag in layers (positive pairs with later $R^2$ layers)",
-            ylabel="Pearson r", ylim=(-1, 1), yticks=correlation_ticks,
+            ylabel=correlation_label, ylim=(-1, 1), yticks=correlation_ticks,
             xticks=range(-8, 9, 2),
         )
     filename = f"{ABLATION_PLOT_STEMS[ablation]}_decodability"
@@ -186,18 +243,33 @@ def plot_ablation_decodability(
 
 
 def main() -> None:
-    gaps = load_ablation_gaps()
+    cohort = load_cohort()
+    protein_gaps = load_ablation_gaps(cohort)
+    gaps = {ablation: gap.mean(axis=0) for ablation, gap in protein_gaps.items()}
     probes = validate_probe_summary(pd.read_csv(R2_SUMMARY_PATH))
+    protein_r2 = load_shared_linear_r2(cohort)
+    if not np.allclose(protein_r2.mean(axis=0), probes[SHARED_LINEAR], rtol=0, atol=1e-12):
+        raise ValueError("Per-protein shared linear R² does not match the published mean")
     summary, lags = correlations(gaps, probes)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    protein_lags = mean_protein_lag_table(protein_gaps, protein_r2)
+    cohort_dir = OUTPUT_DIR / "cohort_mean"
+    protein_dir = OUTPUT_DIR / "mean_per_protein"
+    cohort_dir.mkdir(parents=True, exist_ok=True)
+    protein_dir.mkdir(parents=True, exist_ok=True)
     summary.to_csv(OUTPUT_DIR / "correlations.csv", index=False, float_format="%.9g")
     lags.to_csv(OUTPUT_DIR / "lagged_correlations.csv", index=False, float_format="%.9g")
+    protein_lags.to_csv(protein_dir / "lagged_correlations.csv", index=False, float_format="%.9g")
     configure_style()
     shared_lags = lags[lags["analysis_name"].eq(SHARED_LINEAR)]
     for ablation, gap in gaps.items():
         plot_ablation_decodability(
             ablation, gap, probes[SHARED_LINEAR],
-            shared_lags[shared_lags["ablation_stem"].eq(ablation)], OUTPUT_DIR,
+            shared_lags[shared_lags["ablation_stem"].eq(ablation)], cohort_dir,
+        )
+        plot_ablation_decodability(
+            ablation, gap, probes[SHARED_LINEAR],
+            protein_lags[protein_lags["ablation_stem"].eq(ablation)], protein_dir,
+            correlation_label="Mean per-protein Pearson r",
         )
 
 

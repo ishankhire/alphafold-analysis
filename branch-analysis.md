@@ -1,5 +1,14 @@
 # Branch Analysis
 
+## Session: 2026-12-01 — Average within-protein ablation correlations
+
+Moved the cohort-mean figures to `cohort_mean/` under
+`delta_files/diagnostic_experiments/ablation_decodability_v1/`. Added
+`mean_per_protein/` with seven PDF/PNG pairs and a lag table averaging
+within-protein Pearson correlations with shared linear OOF R². The table records
+one row per ablation and lag, with the mean and contributing protein counts for
+both raw curves and successive changes.
+
 ## Session: 2026-12-01 — Standardize the ablation decodability figures
 
 Generated PDF and PNG figures for all seven ablations using the shared linear

@@ -1,0 +1,120 @@
+ablation_stem,ablation_label,analysis_name,r2_lag_layers,n_layers,n_changes,n_proteins_total,n_proteins_level,n_proteins_change,level_pearson_r,change_pearson_r
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-8,40,39,552,552,552,0.923291052,0.102174734
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-7,41,40,552,552,552,0.93394766,0.197782395
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-6,42,41,552,552,552,0.939244903,0.309820231
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-5,43,42,552,552,552,0.936745524,0.109402059
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-4,44,43,552,552,552,0.932131152,0.239731977
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-3,45,44,552,552,552,0.922101545,0.179423729
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-2,46,45,552,552,552,0.908637886,0.120138351
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,-1,47,46,552,552,552,0.892720715,0.0637907678
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,0,48,47,552,552,552,0.876287026,0.0288861634
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,1,47,46,552,552,552,0.852515425,0.00899615043
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,2,46,45,552,552,552,0.826429421,-0.068527711
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,3,45,44,552,552,552,0.799676178,-0.0299885316
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,4,44,43,552,552,552,0.771793332,-0.112380622
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,5,43,42,552,552,552,0.745198971,-0.0908221503
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,6,42,41,552,552,552,0.720267988,-0.148864058
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,7,41,40,552,552,552,0.697898575,-0.142943663
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,8,40,39,552,552,552,0.679807765,-0.173113711
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-8,40,39,552,552,552,0.847791749,0.0767026993
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-7,41,40,552,552,552,0.828085163,0.0844942232
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-6,42,41,552,552,552,0.806460101,0.0531807538
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-5,43,42,552,552,552,0.783993951,-0.0037190118
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-4,44,43,552,552,552,0.762268913,-0.0341206673
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-3,45,44,552,552,552,0.742854601,-0.067069432
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-2,46,45,552,552,552,0.727675194,-0.0951607662
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,-1,47,46,552,552,552,0.716569843,-0.0975064094
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,0,48,47,552,552,552,0.720415877,-0.12849284
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,1,47,46,552,552,552,0.705838452,-0.123874172
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,2,46,45,552,552,552,0.693572716,-0.163823044
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,3,45,44,552,552,552,0.686134973,-0.137358793
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,4,44,43,552,552,552,0.682231491,-0.103203965
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,5,43,42,552,552,552,0.682776709,0.00525552941
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,6,42,41,552,552,552,0.685175678,0.0250100566
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,7,41,40,552,552,552,0.693241905,0.149248108
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,8,40,39,552,552,552,0.699329431,0.125135733
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-8,40,39,552,552,552,0.78769675,-0.0233198857
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-7,41,40,552,552,552,0.776586734,-0.0642017213
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-6,42,41,552,552,552,0.766627773,-0.0681045166
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-5,43,42,552,552,552,0.758207797,-0.0800405457
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-4,44,43,552,552,552,0.751883854,-0.0592033331
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-3,45,44,552,552,552,0.747200011,-0.0641903798
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-2,46,45,552,552,552,0.742432578,-0.0469939508
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,-1,47,46,552,552,552,0.737090849,-0.0388960704
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,0,48,47,552,552,552,0.730601283,-0.0783657864
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,1,47,46,552,552,552,0.713336924,-0.0532692064
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,2,46,45,552,552,552,0.696001069,-0.0848885115
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,3,45,44,552,552,552,0.679631033,-0.0673119486
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,4,44,43,552,552,552,0.664571199,-0.101520197
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,5,43,42,552,552,552,0.652627807,-0.0901490351
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,6,42,41,552,552,552,0.644632073,-0.103191543
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,7,41,40,552,552,552,0.640697553,-0.10798283
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,8,40,39,552,552,552,0.643533586,-0.107713132
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-8,40,39,552,552,552,0.290273045,-0.00494313001
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-7,41,40,552,552,552,0.313135957,0.00713121314
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-6,42,41,552,552,552,0.336970987,-0.0107534693
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-5,43,42,552,552,552,0.362854191,0.00162493295
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-4,44,43,552,552,552,0.393332412,-0.00508548067
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-3,45,44,552,552,552,0.422429522,-0.00249939208
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-2,46,45,552,552,552,0.429792542,-0.0530450731
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,-1,47,46,552,552,552,0.35144264,-0.0917309096
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,0,48,47,552,552,552,0.438450268,-0.0930449592
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,1,47,46,552,552,552,0.467686567,-0.116819023
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,2,46,45,552,552,552,0.504095248,-0.0916699709
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,3,45,44,552,552,552,0.545989145,-0.0182894584
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,4,44,43,552,552,552,0.585867155,0.0633346958
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,5,43,42,552,552,552,0.618651793,0.11139766
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,6,42,41,552,552,552,0.644971534,0.239088212
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,7,41,40,552,552,552,0.656623405,0.193268537
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,8,40,39,552,552,552,0.656796395,0.159114595
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-8,40,39,552,552,552,0.498174627,0.0253627805
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-7,41,40,552,552,552,0.519249805,0.0275874523
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-6,42,41,552,552,552,0.536755928,0.0324191776
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-5,43,42,552,552,552,0.538890652,0.01984888
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-4,44,43,552,552,552,0.534486099,0.0335115867
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-3,45,44,552,552,552,0.511903215,0.0355038431
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-2,46,45,552,552,552,0.514089133,0.0220589257
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,-1,47,46,552,552,552,0.518747285,0.0114908007
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,0,48,47,552,552,552,0.524507954,-0.0134145113
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,1,47,46,552,552,552,0.52312305,-0.0196314751
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,2,46,45,552,552,552,0.520770593,-0.0234176957
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,3,45,44,552,552,552,0.518812947,-0.00764422829
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,4,44,43,552,552,552,0.517585607,0.00245718987
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,5,43,42,552,552,552,0.516298763,0.0524796769
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,6,42,41,552,552,552,0.512455447,0.0586080443
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,7,41,40,552,552,552,0.506712824,0.0937290936
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,8,40,39,552,552,552,0.495793378,0.0682440575
+ablate_tmu_layerwise,TMU,shared_ols_base256,-8,40,39,552,552,552,0.684816256,-0.0554512664
+ablate_tmu_layerwise,TMU,shared_ols_base256,-7,41,40,552,552,552,0.699030087,-0.0882569633
+ablate_tmu_layerwise,TMU,shared_ols_base256,-6,42,41,552,552,552,0.716395527,0.0308616075
+ablate_tmu_layerwise,TMU,shared_ols_base256,-5,43,42,552,552,552,0.72949942,-0.0232296984
+ablate_tmu_layerwise,TMU,shared_ols_base256,-4,44,43,552,552,552,0.743589026,0.0119862308
+ablate_tmu_layerwise,TMU,shared_ols_base256,-3,45,44,552,552,552,0.757289717,0.0130413781
+ablate_tmu_layerwise,TMU,shared_ols_base256,-2,46,45,552,552,552,0.767794815,0.0338765253
+ablate_tmu_layerwise,TMU,shared_ols_base256,-1,47,46,552,552,552,0.774578779,-0.0311769539
+ablate_tmu_layerwise,TMU,shared_ols_base256,0,48,47,552,552,552,0.779859173,0.0220099494
+ablate_tmu_layerwise,TMU,shared_ols_base256,1,47,46,552,552,552,0.78253509,0.037489692
+ablate_tmu_layerwise,TMU,shared_ols_base256,2,46,45,552,552,552,0.777678971,0.0250061191
+ablate_tmu_layerwise,TMU,shared_ols_base256,3,45,44,552,552,552,0.771159919,0.0730522401
+ablate_tmu_layerwise,TMU,shared_ols_base256,4,44,43,552,552,552,0.761554363,-0.0214787162
+ablate_tmu_layerwise,TMU,shared_ols_base256,5,43,42,552,552,552,0.756563391,-0.0124678407
+ablate_tmu_layerwise,TMU,shared_ols_base256,6,42,41,552,552,552,0.7507308,-0.0707066731
+ablate_tmu_layerwise,TMU,shared_ols_base256,7,41,40,552,552,552,0.785471519,-0.0243410055
+ablate_tmu_layerwise,TMU,shared_ols_base256,8,40,39,552,552,552,0.778347972,-0.0188704477
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-8,40,39,552,552,552,0.688931289,-0.0442901053
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-7,41,40,552,552,552,0.69136882,-0.0567721333
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-6,42,41,552,552,552,0.694827869,-0.0558392842
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-5,43,42,552,552,552,0.699981395,-0.053329383
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-4,44,43,552,552,552,0.707444711,-0.00499555281
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-3,45,44,552,552,552,0.714477446,0.00821137325
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-2,46,45,552,552,552,0.721115304,0.00350393425
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,-1,47,46,552,552,552,0.72259265,-0.0271459727
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,0,48,47,552,552,552,0.72142537,-0.0285295811
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,1,47,46,552,552,552,0.730717906,-0.0208080223
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,2,46,45,552,552,552,0.730071802,-0.0205665812
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,3,45,44,552,552,552,0.723151862,0.0017676018
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,4,44,43,552,552,552,0.714880935,-0.0150932204
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,5,43,42,552,552,552,0.707240077,0.00538952318
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,6,42,41,552,552,552,0.699896181,-0.0134355751
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,7,41,40,552,552,552,0.694220991,-0.0268843306
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,8,40,39,552,552,552,0.691241916,-0.0142622662
