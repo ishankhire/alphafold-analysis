@@ -17,7 +17,6 @@ from plot_layerwise_ablation_tm_scores import (
 )
 
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr
@@ -32,7 +31,16 @@ ABLATION_LABELS = {
     "ablate_tmu_layerwise": "TMU",
     "ablate_tri_start_ablate_tri_end_layerwise": "Triangle attention",
 }
-PAIR_TRANSITION = "ablate_pair_transition_layerwise"
+ABLATION_PLOT_STEMS = {
+    "ablate_pair_transition_layerwise": "pair_transition",
+    "ablate_msa_transition_layerwise": "msa_transition",
+    "ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise": "tmu_triangle_attention",
+    "ablate_msa_col_layerwise": "msa_column_attention",
+    "ablate_msa_row_layerwise": "msa_row_attention",
+    "ablate_tmu_layerwise": "tmu",
+    "ablate_tri_start_ablate_tri_end_layerwise": "triangle_attention",
+}
+SHARED_LINEAR = "shared_ols_base256"
 WINDOW_START, WINDOW_END = 10, 20
 LAGS = range(-8, 9)
 GAP_COLOR = "#212121"
@@ -107,28 +115,29 @@ def correlations(
     return pd.DataFrame(summaries), pd.DataFrame(lag_rows)
 
 
-def plot_pair_transition(
-    gap: np.ndarray, probes: dict[str, np.ndarray], lag_table: pd.DataFrame, output_dir: Path
+def plot_ablation_decodability(
+    ablation: str,
+    gap: np.ndarray,
+    r2: np.ndarray,
+    lag_table: pd.DataFrame,
+    output_dir: Path,
 ) -> None:
-    configure_style()
     figure, (levels, changes, lag_axis) = plt.subplots(
-        3, 1, figsize=(9.5, 10.0), layout="constrained",
+        3, 1, figsize=(9.5, 10.0), layout="constrained"
     )
     level_r2 = levels.twinx()
     change_r2 = changes.twinx()
-    gap_line, = levels.plot(LAYERS, gap, color=GAP_COLOR, linewidth=2.5,
-                            label="Pair Transition gap")
-    changes.plot(LAYERS[1:], np.diff(gap), color=GAP_COLOR, linewidth=2.5)
-    probe_lines = []
-    for model, values in probes.items():
-        spec = MODEL_SPECS[model]
-        style = dict(color=spec["color"], linestyle=spec["linestyle"], linewidth=2)
-        line, = level_r2.plot(LAYERS, values, label=spec["label"], **style)
-        probe_lines.append(line)
-        change_r2.plot(LAYERS[1:], np.diff(values), **style)
-        lags = lag_table[lag_table["analysis_name"].eq(model)]
-        lag_axis.plot(lags["r2_lag_layers"], lags["change_pearson_r"], marker="o",
-                      markersize=4, **style)
+    gap_style = dict(color=GAP_COLOR, linewidth=2.5)
+    probe = MODEL_SPECS[SHARED_LINEAR]
+    probe_style = dict(color=probe["color"], linestyle=probe["linestyle"], linewidth=2)
+    gap_line, = levels.plot(LAYERS, gap, label="Ablation gap", **gap_style)
+    probe_line, = level_r2.plot(LAYERS, r2, label=probe["label"], **probe_style)
+    changes.plot(LAYERS[1:], np.diff(gap), **gap_style)
+    change_r2.plot(LAYERS[1:], np.diff(r2), **probe_style)
+    lag_axis.plot(
+        lag_table["r2_lag_layers"], lag_table["change_pearson_r"],
+        marker="o", markersize=4, **probe_style,
+    )
 
     for axis in (levels, changes):
         axis.axvspan(WINDOW_START, WINDOW_END, color="#F1E6C8", alpha=0.75, zorder=0)
@@ -137,20 +146,27 @@ def plot_pair_transition(
         axis.grid(False)
         axis.spines["right"].set_visible(True)
         axis.spines["right"].set_color("#888888")
-    for axis in (levels, level_r2, changes, change_r2, lag_axis):
-        axis.yaxis.set_major_locator(MaxNLocator(nbins=5))
-
-    levels.set(title="Pair Transition ablation gap and distance decodability",
-               ylabel="REV − FWD TM-score")
-    level_r2.set(ylabel=r"Mean per-protein $R^2$")
-    level_r2.legend(handles=[gap_line, *probe_lines], loc="lower right", ncols=2,
-                    fontsize=10, framealpha=0.95)
-    changes.set(title="Change from the previous layer or boundary",
-                xlabel="Layer", ylabel="Change in TM-score gap")
-    change_r2.set(ylabel=r"Change in mean $R^2$")
-    for axis in (changes, change_r2):
-        limit = max(abs(value) for value in axis.get_ylim())
-        axis.set_ylim(-limit, limit)
+    correlation_ticks = (-1, -0.5, 0, 0.5, 1)
+    levels.set(
+        title=f"{ABLATION_LABELS[ablation]} ablation gap and distance decodability",
+        ylabel="REV − FWD TM-score", ylim=(-1, 1), yticks=correlation_ticks,
+    )
+    level_r2.set(
+        ylabel=r"Mean per-protein $R^2$", ylim=(0, 1), yticks=(0, 0.25, 0.5, 0.75, 1),
+    )
+    level_r2.legend(
+        handles=[gap_line, probe_line], loc="lower right", ncols=2,
+        fontsize=10, framealpha=0.95,
+    )
+    changes.set(
+        title="Change from the previous layer or boundary",
+        xlabel="Layer", ylabel="Change in TM-score gap",
+        ylim=(-0.8, 0.8), yticks=(-0.8, -0.4, 0, 0.4, 0.8),
+    )
+    change_r2.set(
+        ylabel=r"Change in mean $R^2$",
+        ylim=(-0.08, 0.08), yticks=(-0.08, -0.04, 0, 0.04, 0.08),
+    )
     changes.axhline(0, color="#888888", linewidth=0.9, zorder=1)
 
     lag_axis.axhline(0, color="#888888", linewidth=0.9)
@@ -158,11 +174,12 @@ def plot_pair_transition(
     lag_axis.set(
         title="Cross-correlation of layer-to-layer changes",
         xlabel=r"$R^2$ lag in layers (positive means $R^2$ changes later)",
-        ylabel="Pearson r",
+        ylabel="Pearson r", ylim=(-1, 1), yticks=correlation_ticks,
         xticks=range(-8, 9, 2),
     )
+    filename = f"{ABLATION_PLOT_STEMS[ablation]}_decodability"
     for extension in ("png", "pdf"):
-        figure.savefig(output_dir / f"pair_transition_decodability.{extension}")
+        figure.savefig(output_dir / f"{filename}.{extension}")
     plt.close(figure)
 
 
@@ -173,8 +190,13 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     summary.to_csv(OUTPUT_DIR / "correlations.csv", index=False, float_format="%.9g")
     lags.to_csv(OUTPUT_DIR / "lagged_correlations.csv", index=False, float_format="%.9g")
-    pair_lags = lags[lags["ablation_stem"].eq(PAIR_TRANSITION)]
-    plot_pair_transition(gaps[PAIR_TRANSITION], probes, pair_lags, OUTPUT_DIR)
+    configure_style()
+    shared_lags = lags[lags["analysis_name"].eq(SHARED_LINEAR)]
+    for ablation, gap in gaps.items():
+        plot_ablation_decodability(
+            ablation, gap, probes[SHARED_LINEAR],
+            shared_lags[shared_lags["ablation_stem"].eq(ablation)], OUTPUT_DIR,
+        )
 
 
 if __name__ == "__main__":
