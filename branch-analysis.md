@@ -2735,3 +2735,9 @@ Created `overleaf_mechanistic_analysis_evoformer/main_v5.tex` and `supplemental_
 from main_v4 and the draft-5 supplement. All triangle-violation methods, results, null models and figures
 are removed. Text that still refers to triangle-inequality or geometric-consistency findings is kept in red
 for rewriting. Overleaf commit `2548762`.
+
+## Session: 2026-12-01 — ECOD random layer ablations
+
+Added the 32-domain random-mask workflow and a separate three-domain FWD/REV
+replay. It preserves inference PDBs, verifies per-layer ablation events and
+records both TM-align normalizations. Production requires a passing replay.
