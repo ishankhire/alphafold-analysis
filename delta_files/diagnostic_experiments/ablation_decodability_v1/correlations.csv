@@ -1,0 +1,29 @@
+ablation_stem,ablation_label,analysis_name,probe_label,n_layers,level_pearson_r,n_changes,change_pearson_r,gap_gain_layers_10_to_20,r2_gain_layers_10_to_20,change_pearson_r_layers_10_to_20,best_level_lag,best_level_pearson_r,best_change_lag,best_change_pearson_r
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_ols_base256,Shared linear,48,0.918304377,47,0.0624043394,1.01787723,0.222347327,-0.442420688,-6,0.982731281,-6,0.595573503
+ablate_pair_transition_layerwise,Pair transition MLPs,per_protein_ols_base256,Per-protein linear,48,0.879877604,47,0.0145601713,1.01787723,0.140524033,-0.44398988,-7,0.976166534,-6,0.622672604
+ablate_pair_transition_layerwise,Pair transition MLPs,shared_xgboost_base256_fixed_s4,XGBoost,48,0.908804816,47,0.0220317491,1.01787723,0.178635845,-0.537139771,-6,0.981136152,-6,0.506859064
+ablate_pair_transition_layerwise,Pair transition MLPs,sequence_gated_ols_base256,Sequence gated,48,0.920288944,47,0.0701855217,1.01787723,0.202546737,-0.446015597,-6,0.984179341,-6,0.578682854
+ablate_msa_transition_layerwise,MSA MLPs,shared_ols_base256,Shared linear,48,0.783055437,47,-0.247845522,0.0487860688,0.222347327,-0.16464462,-8,0.932279199,7,0.268257501
+ablate_msa_transition_layerwise,MSA MLPs,per_protein_ols_base256,Per-protein linear,48,0.755815848,47,-0.233420434,0.0487860688,0.140524033,-0.328220423,-8,0.909224475,7,0.386062751
+ablate_msa_transition_layerwise,MSA MLPs,shared_xgboost_base256_fixed_s4,XGBoost,48,0.794348795,47,-0.275398809,0.0487860688,0.178635845,-0.286709653,-8,0.922861364,7,0.396100636
+ablate_msa_transition_layerwise,MSA MLPs,sequence_gated_ols_base256,Sequence gated,48,0.791525946,47,-0.298938803,0.0487860688,0.202546737,-0.214168179,-8,0.934192719,-7,0.288781647
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_ols_base256,Shared linear,48,0.777160662,47,-0.194576179,0.279964656,0.222347327,-0.319700517,-8,0.83508598,-1,-0.0785213989
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,per_protein_ols_base256,Per-protein linear,48,0.712745432,47,-0.24530125,0.279964656,0.140524033,-0.490332189,-8,0.811053039,-8,-0.147624143
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,shared_xgboost_base256_fixed_s4,XGBoost,48,0.766589128,47,-0.235014811,0.279964656,0.178635845,-0.438337667,-8,0.838642543,-8,-0.199614513
+ablate_tri_start_ablate_tri_end_ablate_tmu_layerwise,TMU + triangle attention,sequence_gated_ols_base256,Sequence gated,48,0.779706681,47,-0.183424319,0.279964656,0.202546737,-0.329499564,-8,0.84343088,-8,-0.102766877
+ablate_msa_col_layerwise,MSA column attention,shared_ols_base256,Shared linear,48,0.46794225,47,-0.187779246,0.00785847826,0.222347327,0.201978386,-8,0.934283358,6,0.387876462
+ablate_msa_col_layerwise,MSA column attention,per_protein_ols_base256,Per-protein linear,48,0.522177989,47,-0.0722679529,0.00785847826,0.140524033,0.178375282,-8,0.951333075,6,0.512837045
+ablate_msa_col_layerwise,MSA column attention,shared_xgboost_base256_fixed_s4,XGBoost,48,0.520086669,47,0.00686701254,0.00785847826,0.178635845,0.332216238,-8,0.956332003,6,0.53233522
+ablate_msa_col_layerwise,MSA column attention,sequence_gated_ols_base256,Sequence gated,48,0.478099707,47,-0.145215328,0.00785847826,0.202546737,0.310199393,-8,0.939828967,6,0.379477718
+ablate_msa_row_layerwise,MSA row attention,shared_ols_base256,Shared linear,48,0.787281509,47,-0.070414915,0.0176305797,0.222347327,0.253550173,-5,0.975946352,-4,0.326402174
+ablate_msa_row_layerwise,MSA row attention,per_protein_ols_base256,Per-protein linear,48,0.782114244,47,-0.0107840767,0.0176305797,0.140524033,0.140834396,-5,0.97490108,-4,0.350602882
+ablate_msa_row_layerwise,MSA row attention,shared_xgboost_base256_fixed_s4,XGBoost,48,0.800720224,47,0.019730908,0.0176305797,0.178635845,0.281411927,-5,0.983261215,-8,0.315982049
+ablate_msa_row_layerwise,MSA row attention,sequence_gated_ols_base256,Sequence gated,48,0.792297149,47,-0.0717457826,0.0176305797,0.202546737,0.224207313,-5,0.979713413,-4,0.352318333
+ablate_tmu_layerwise,TMU,shared_ols_base256,Shared linear,48,0.851843732,47,0.0366241571,0.0791275906,0.222347327,0.736582543,7,0.873133049,3,0.160382937
+ablate_tmu_layerwise,TMU,per_protein_ols_base256,Per-protein linear,48,0.79541187,47,0.0277973208,0.0791275906,0.140524033,0.70988049,7,0.803823364,-2,0.0327606516
+ablate_tmu_layerwise,TMU,shared_xgboost_base256_fixed_s4,XGBoost,48,0.841168643,47,0.0448207667,0.0791275906,0.178635845,0.799520789,8,0.8771784,2,0.0623092061
+ablate_tmu_layerwise,TMU,sequence_gated_ols_base256,Sequence gated,48,0.851496428,47,0.0403377483,0.0791275906,0.202546737,0.757470518,7,0.877450057,3,0.123531232
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_ols_base256,Shared linear,48,0.866150575,47,-0.129700687,0.0599411232,0.222347327,-0.345958712,0,0.866150575,-3,0.0775668253
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,per_protein_ols_base256,Per-protein linear,48,0.815728555,47,-0.15377045,0.0599411232,0.140524033,-0.314372544,-2,0.820888469,2,0.0797591703
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,shared_xgboost_base256_fixed_s4,XGBoost,48,0.859847831,47,-0.120164073,0.0599411232,0.178635845,-0.204284087,-1,0.860691036,2,0.0990663379
+ablate_tri_start_ablate_tri_end_layerwise,Triangle attention,sequence_gated_ols_base256,Sequence gated,48,0.868380804,47,-0.105088097,0.0599411232,0.202546737,-0.27513769,-1,0.868600369,2,0.0606787888

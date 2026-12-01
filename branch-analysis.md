@@ -1,5 +1,15 @@
 # Branch Analysis
 
+## Session: 2026-12-01 — Correlate cumulative ablations with decodability
+
+Compared REV minus FWD ablation TM-score gaps for seven interventions with four
+fivefold out-of-fold mean per-protein R² curves on the same 552 proteins.
+Same-layer Pearson correlations, lags from −8 through +8, and the Pair Transition
+figure are in `delta_files/diagnostic_experiments/ablation_decodability_v1/`.
+For Pair Transition, correlations across curve values were 0.88–0.92 and
+same-layer correlations of successive changes were 0.01–0.07. The change
+correlations peaked with decodability leading the ablation gap by six layers.
+
 ## Session: 2026-11-09 — Null-triangle results (552 proteins)
 
 Pilot `23689526_47`, array `23689609` and aggregation `23694765` completed; layer 6 hit a
