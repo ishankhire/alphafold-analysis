@@ -6,6 +6,8 @@ Generated PDF and PNG figures for all seven ablations using the shared linear
 probe in `delta_files/diagnostic_experiments/ablation_decodability_v1/`.
 The raw panels use a TM-score gap range of −1 to 1 and an R² range of 0 to 1.
 The change and lag panels use common signed scales across the seven figures.
+Added raw-curve cross-correlation above the layer-to-layer cross-correlation
+and removed the layers 10–20 shading from all figures.
 
 ## Session: 2026-12-01 — Correlate cumulative ablations with decodability
 

@@ -122,8 +122,8 @@ def plot_ablation_decodability(
     lag_table: pd.DataFrame,
     output_dir: Path,
 ) -> None:
-    figure, (levels, changes, lag_axis) = plt.subplots(
-        3, 1, figsize=(9.5, 10.0), layout="constrained"
+    figure, (levels, changes, level_lags, change_lags) = plt.subplots(
+        4, 1, figsize=(9.5, 13.2), layout="constrained"
     )
     level_r2 = levels.twinx()
     change_r2 = changes.twinx()
@@ -134,13 +134,7 @@ def plot_ablation_decodability(
     probe_line, = level_r2.plot(LAYERS, r2, label=probe["label"], **probe_style)
     changes.plot(LAYERS[1:], np.diff(gap), **gap_style)
     change_r2.plot(LAYERS[1:], np.diff(r2), **probe_style)
-    lag_axis.plot(
-        lag_table["r2_lag_layers"], lag_table["change_pearson_r"],
-        marker="o", markersize=4, **probe_style,
-    )
-
     for axis in (levels, changes):
-        axis.axvspan(WINDOW_START, WINDOW_END, color="#F1E6C8", alpha=0.75, zorder=0)
         axis.set(xlim=(0, 47), xticks=(0, 10, 20, 30, 40, 47))
     for axis in (level_r2, change_r2):
         axis.grid(False)
@@ -169,14 +163,22 @@ def plot_ablation_decodability(
     )
     changes.axhline(0, color="#888888", linewidth=0.9, zorder=1)
 
-    lag_axis.axhline(0, color="#888888", linewidth=0.9)
-    lag_axis.axvline(0, color="#888888", linewidth=0.9)
-    lag_axis.set(
-        title="Cross-correlation of layer-to-layer changes",
-        xlabel=r"$R^2$ lag in layers (positive means $R^2$ changes later)",
-        ylabel="Pearson r", ylim=(-1, 1), yticks=correlation_ticks,
-        xticks=range(-8, 9, 2),
-    )
+    for axis, column, title in (
+        (level_lags, "level_pearson_r", "Cross-correlation of the raw curves"),
+        (change_lags, "change_pearson_r", "Cross-correlation of layer-to-layer changes"),
+    ):
+        axis.plot(
+            lag_table["r2_lag_layers"], lag_table[column],
+            marker="o", markersize=4, **probe_style,
+        )
+        axis.axhline(0, color="#888888", linewidth=0.9)
+        axis.axvline(0, color="#888888", linewidth=0.9)
+        axis.set(
+            title=title,
+            xlabel=r"$R^2$ lag in layers (positive pairs with later $R^2$ layers)",
+            ylabel="Pearson r", ylim=(-1, 1), yticks=correlation_ticks,
+            xticks=range(-8, 9, 2),
+        )
     filename = f"{ABLATION_PLOT_STEMS[ablation]}_decodability"
     for extension in ("png", "pdf"):
         figure.savefig(output_dir / f"{filename}.{extension}")
