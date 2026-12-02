@@ -1,5 +1,13 @@
 # Branch Analysis
 
+## Session: 2026-12-02 — Standalone SMACOF stress main figure
+
+`generate_smacof_tm_score_figures.py` now also writes
+`main_figures/main_figure_04_smacof_stress.{pdf,png}` under
+`delta_files/publication_plots/smacof_tm_score_v1/`, styled like the TM-score
+main figure. The paper uses it in place of the two-panel geometry figure; the
+top-three eigenvalue panel is no longer used. Other outputs are unchanged.
+
 ## Session: 2026-12-02 — Full-domain ablation rescoring
 
 Added the CPU-only release workflow and audited all 554 references. Ten

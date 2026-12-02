@@ -8,6 +8,7 @@ reconstruction against OpenFold's final prediction and the SMACOF normalized str
 
 Outputs, under ``delta_files/publication_plots/smacof_tm_score_v1/``:
   main_figures/main_figure_03_tm_score_smacof.{pdf,png}
+  main_figures/main_figure_04_smacof_stress.{pdf,png}       (standalone main-text stress figure)
   supplemental_figures/supp_figure_individual_proteins_tm_score_smacof_by_model.{pdf,png}
   supplemental_figures/supp_figure_smacof_stress.{pdf,png}   (half-width supplement panel)
   source_data/smacof_per_protein_values.csv.gz   (probe x layer x protein; tm_score, normalized_stress)
@@ -137,7 +138,18 @@ def main() -> None:
     pub.configure_style(font_scale=pub.SUPPLEMENTAL_FIGURE_FONT_SCALE)
     individual_figure(frame, tm_summary, "supp_figure_individual_proteins_tm_score_smacof_by_model")
 
-    # Shown at half-text width beside the top-three eigenvalue panel, as the classical-MDS stress was.
+    stress_summary = summary[summary["metric"].eq("normalized_stress")]
+    pub.configure_style(font_scale=pub.MAIN_FIGURE_FONT_SCALE)
+    figure, axis = plt.subplots(figsize=(8.4, 5.3))
+    pub.plot_model_lines(axis, stress_summary, "nonnegative")
+    pub.style_layer_axis(axis, "Mean normalized SMACOF stress", "nonnegative")
+    axis.set_ylim(0, 0.2)
+    axis.set_yticks((0, 0.05, 0.10, 0.15, 0.20))
+    axis.legend(frameon=True)
+    figure.tight_layout()
+    pub.save_figure(figure, MAIN_DIR, "main_figure_04_smacof_stress")
+
+    # Half-width supplement panel, kept for older drafts that place it beside the eigenvalue panel.
     pub.configure_style(font_scale=pub.DENSE_SUPPLEMENTAL_FONT_SCALE)
     figure, axis = plt.subplots(figsize=(8.4, 5.3))
     pub.plot_model_lines(axis, summary[summary["metric"].eq("normalized_stress")], "nonnegative")
