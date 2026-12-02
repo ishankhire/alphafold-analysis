@@ -22,7 +22,13 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 
 
-INPUT_DIR = PROJECT_ROOT / "delta_files/layerwise_ablation_csvs"
+CANONICAL_INPUT_DIR = PROJECT_ROOT / "delta_files/ablation_full_domain_v1"
+HISTORICAL_INPUT_DIR = PROJECT_ROOT / "delta_files/layerwise_ablation_csvs"
+INPUT_DIR = Path(os.environ.get(
+    "LAYERWISE_ABLATION_CSV_DIR",
+    CANONICAL_INPUT_DIR if (CANONICAL_INPUT_DIR / "release_manifest.json").is_file()
+    else HISTORICAL_INPUT_DIR,
+))
 REGRESSION_ROOT = PROJECT_ROOT / "delta_files/regression_5fold_v1"
 COHORT_PATH = REGRESSION_ROOT / "metadata/regression_outer_folds_v1.csv"
 OUTPUT_DIR = (
@@ -513,6 +519,7 @@ def expected_overleaf_filenames() -> set[str]:
 
 def write_readme() -> None:
     excluded = ", ".join(key[1] for key in sorted(EXPECTED_EXCLUDED_KEYS))
+    source = INPUT_DIR.relative_to(PROJECT_ROOT) if INPUT_DIR.is_relative_to(PROJECT_ROOT) else INPUT_DIR
     text = f"""# Selected layerwise-ablation TM-score trajectories
 
 This folder contains FWD and REV layerwise ablations for Pair transition MLPs,
@@ -521,7 +528,8 @@ MSA MLPs (`msa_transition`), and the combined TMU + triangle-attention
 four-panel horizontal Pair Transition/MSA MLP summary are supplied as both PNG
 and PDF.
 
-The ablation inputs contain 554 proteins. These plots use the frozen 552-protein
+These figures use ablation tables from `{source}`. The tables contain 554
+proteins. These plots use the frozen 552-protein
 protocol-2.0 regression cohort and exclude ECOD proteins {excluded}. Every graph
 plots all 552 retained proteins as thin, semi-transparent gray lines. The thicker
 black line is their protein-equal mean, with a black dot at every layer; no

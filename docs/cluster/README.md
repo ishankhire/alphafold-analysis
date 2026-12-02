@@ -12,9 +12,10 @@ older Delta path references in this guide.
 ## Agent access and permissions
 
 Agents may connect to Delta, inspect files and manifests, read logs, and monitor
-jobs without asking for permission. Use the configured `ssh delta` alias and an
-authenticated Kerberos/Duo session. Report authentication failures rather than
-assuming remote work is incomplete.
+jobs without asking for permission. Use an authenticated Kerberos/Duo session.
+Report authentication failures rather than assuming remote work is incomplete.
+
+To use Codex's saved approvals, start Delta commands with `ssh -- delta` and invoke Globus directly as `~/.globus-cli-venv/bin/globus`.
 
 Agents may make cluster changes needed for the user's task without asking,
 including submitting or cancelling jobs, deploying or editing files, and
@@ -193,14 +194,19 @@ is not interchangeable with allocation accounting.
 
 ## Layerwise ablation CSV source
 
-The canonical source used by `copy_layerwise_ablation_csvs.sh` is
+The [full-domain scoring workflow](../../scripts/cluster_scripts/ablation_rescore/README.md)
+publishes directly to `/work/hdd/bfna/ikhire/ablations/`. The copy helper
+uses that directory once `release_manifest.json` exists. The release
+retains 554 source proteins, and regression-aligned plots select the
+existing 552-protein cohort.
+
+The historical source remains
 `/work/hdd/bfna/ikhire/thayes/FINAL_RESULT_CSVS_TRI_END_FIX_PATCHED_FROM_OLD`,
-the rescued copy of thayes's purged folder (see the
-[Delta data inventory](delta_data_inventory.md)); retain the singular `RESULT`
-spelling. The full folder, including `global/` and
-`pair_layer_similarity_outputs/`, is committed under
-`delta_files/layerwise_ablation_csvs/` with checksums verified against Delta.
-Set `LAYERWISE_ABLATION_SOURCE_DIR` only when intentionally using another source.
+with its original split and master tables in
+`delta_files/layerwise_ablation_csvs/`. The copy helper supports an
+explicit `LAYERWISE_ABLATION_SOURCE_DIR` and
+`LAYERWISE_ABLATION_DEST_DIR`. The default copy destination uses a
+separate name for the new release.
 
 ## Canonical migration handoff
 

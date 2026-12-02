@@ -7,7 +7,7 @@ import re
 import subprocess
 
 from random_layer_ablation_common import (
-    SCORE_FIELDS, digest, has_content, historical_curves, load_json, read_csv, write_csv, write_json,
+    SCORE_FIELDS, comparison_protocol, digest, has_content, load_json, read_csv, write_csv, write_json,
 )
 
 SCORE = re.compile(r"^\s*TM-score\s*=\s*([\d.]+)\s*\((.*)\)", re.MULTILINE)
@@ -31,47 +31,25 @@ def parse_scores(stdout):
 
 
 def score_one(executable, prediction, reference):
-    result = subprocess.run([str(executable), str(prediction), str(reference)],
+    result = subprocess.run([str(executable), str(prediction), str(reference), "-ter", "2"],
                             capture_output=True, text=True, check=True)
     return parse_scores(result.stdout)
-
-
-def historical_parity(executable, manifest, proteins):
-    component = "ablate_msa_row"
-    curves = historical_curves(Path(manifest["historical"]), [component])
-    comparisons = []
-    for pid, protein in proteins.items():
-        reference = Path(protein["reference_path"])
-        experiments = Path(protein["archived_baseline_pdb"]).parents[2]
-        for layer in (0, 7, 24, 47):
-            prediction = (experiments / f"{pid}_{component}_layerwise_fwd_layers_0_to_{layer}_run1"
-                          / "predictions" / f"{pid}_model_1_ptm_unrelaxed.pdb")
-            if not has_content(prediction):
-                continue
-            predicted, experimental = score_one(executable, prediction, reference)
-            comparisons.append({
-                "protein_id": pid, "component": component, "boundary": layer,
-                "prediction": str(prediction), "reference": str(reference),
-                "historical_tm": curves[(pid, component, "fwd")][layer],
-                "tm_predicted_length": predicted, "tm_experimental_length": experimental,
-            })
-
-    tolerance = 0.00005
-    informative = [row for row in comparisons if abs(
-        row["tm_experimental_length"] - row["tm_predicted_length"]) > 2 * tolerance]
-    matching = [key for key in ("tm_experimental_length", "tm_predicted_length")
-                if len(informative) >= 2 and all(
-                    abs(row[key] - row["historical_tm"]) <= tolerance for row in comparisons)]
-    return {"verified_metric": matching[0] if len(matching) == 1 else None,
-            "tolerance": tolerance, "informative_pairs": len(informative), "comparisons": comparisons}
 
 
 def score(root, executable):
     if not has_content(executable):
         raise ValueError(f"Missing TM-align executable: {executable}")
+    manifest = load_json(root / "metadata" / "run_manifest.json")
+    executable_sha256 = digest(executable)
+    protocol = None
+    if manifest["phase"] != "smoke":
+        protocol = comparison_protocol(Path(manifest["historical"]))
+        if protocol != manifest.get("comparison_protocol") or executable_sha256 != protocol["executable_sha256"]:
+            raise ValueError("Scorer or comparison tables differ from the prepared release")
     write_json(root / "metadata" / "scoring_manifest.json",
                {"algorithm": "TM-align", "executable": str(executable.resolve()),
-                "executable_sha256": digest(executable), "argument_order": ["prediction", "experimental"]},
+                "executable_sha256": executable_sha256, "argument_order": ["prediction", "experimental"],
+                "ter": 2, "comparison_protocol": protocol},
                freeze=True)
     proteins = {row["protein_id"]: row for row in read_csv(root / "metadata" / "cohort.csv")}
     rows = []
@@ -96,10 +74,6 @@ def score(root, executable):
         rows.append(row)
     write_csv(root / "tables" / "tm_scores.csv", SCORE_FIELDS, rows)
     failures = sum(row["status"] != "ok" for row in rows)
-    manifest = load_json(root / "metadata" / "run_manifest.json")
-    if not failures and manifest["phase"] == "replay":
-        write_json(root / "metadata" / "historical_scoring_parity.json",
-                   historical_parity(executable, manifest, proteins))
     print(f"{datetime.now(timezone.utc).isoformat()} scored {len(rows) - failures}/{len(rows)} predictions",
           flush=True)
     return failures

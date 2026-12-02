@@ -1,5 +1,14 @@
 # Branch Analysis
 
+## Session: 2026-12-02 — Full-domain ablation rescoring
+
+Added the CPU-only release workflow and audited all 554 references. Ten
+ECOD references have internal TER truncation. The two regression-only
+exclusions have expected missing X coordinates, checked separately.
+Delta scoring uses checkpointed tables and a checksum-verified PACE
+inventory. Publication targets the flat `/work/hdd/bfna/ikhire/ablations/`
+directory, with the historical tables retained.
+
 ## Session: 2026-12-01 — Average within-protein ablation correlations
 
 Moved the cohort-mean figures to `cohort_mean/` under

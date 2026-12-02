@@ -83,6 +83,15 @@ rows, which came from PACE.
 Copy scripts and logs are in `/work/hdd/bfna/ikhire/` (`copy_*.sh`,
 `thayes_copy_logs/`).
 
+## Full-domain ablation score release
+
+The [rescoring workflow](../../scripts/cluster_scripts/ablation_rescore/README.md)
+uses the saved ECOD outputs and PACE to fill missing prediction paths.
+The canonical destination is `/work/hdd/bfna/ikhire/ablations/`, with a
+flat layout and `release_manifest.json` as its completion marker. The
+work directory, including staged PDBs, is
+`/work/hdd/bfna/ikhire/diagnostic_experiments/ablation_full_domain_v1/`.
+
 ## Only on PACE
 
 The PI's copy at `/storage/cedar/cedar0/cedarp-gkrishnan46-0/ecod/` has the

@@ -13,7 +13,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 from random_layer_ablation_common import (
-    CATEGORIES, COMPONENTS, DRAWS, LAYERS, REPLAY, SKIP_COUNTS, TRIANGLE, digest,
+    CATEGORIES, COMPONENTS, DRAWS, LAYERS, REPLAY, SKIP_COUNTS, TRIANGLE, comparison_protocol, digest,
     historical_boundary, historical_curves, load_json, parent_chains, read_csv, seed_for,
     write_csv, write_json,
 )
@@ -85,7 +85,19 @@ def draw_replay(root, rows, proteins, metric):
     save_figure(root, "replay_curves", fig)
 
 
+def checked_scoring(root, manifest):
+    protocol = comparison_protocol(Path(manifest["historical"]))
+    scoring = load_json(root / "metadata" / "scoring_manifest.json")
+    if (protocol != manifest.get("comparison_protocol")
+            or protocol != scoring.get("comparison_protocol")
+            or protocol["ter"] != scoring.get("ter")
+            or protocol["executable_sha256"] != scoring["executable_sha256"]):
+        raise ValueError("Scores differ from the prepared comparison release")
+    return scoring, protocol["primary_tm_score"]
+
+
 def replay(root, manifest, proteins, scores, corrected):
+    scoring, primary = checked_scoring(root, manifest)
     curves = historical_curves(Path(manifest["historical"]), [TRIANGLE])
     runtime = None
     comparisons = []
@@ -127,20 +139,16 @@ def replay(root, manifest, proteins, scores, corrected):
             })
 
     errors = {key: replay_score_errors(comparisons, key) for key in (EXPERIMENTAL, PREDICTED)}
-    parity = load_json(root / "metadata" / "historical_scoring_parity.json")
-    primary = parity["verified_metric"] or EXPERIMENTAL
     failed = {
         "template_parents": any(not check["match"] for check in parent_checks),
         "curve_threshold": replay_exceeds(errors[primary]),
-        "normalization_changes_gate": (not parity["verified_metric"] and
-                                       replay_exceeds(errors[EXPERIMENTAL]) != replay_exceeds(errors[PREDICTED])),
     }
     write_csv(root / "tables" / "replay_comparison.csv", list(comparisons[0]), comparisons)
     draw_replay(root, comparisons, proteins, primary)
     report = {"status": "hold" if any(failed.values()) else "pass", "criteria_failed": failed,
-              "primary_tm_score": primary, "parity": parity, "curve_errors": errors,
+              "primary_tm_score": primary, "curve_errors": errors,
               "template_checks": parent_checks, "runtime": runtime,
-              "scoring": load_json(root / "metadata" / "scoring_manifest.json")}
+              "scoring": scoring}
     write_json(root / "replay_report.json", report)
     return report["status"] == "hold"
 
@@ -251,27 +259,18 @@ def draw_comparisons(root, summary):
 def production(root, manifest, proteins, scores, replay_root):
     curves = historical_curves(Path(manifest["historical"]), COMPONENTS)
     report = load_json(replay_root / "replay_report.json")
-    scoring = load_json(root / "metadata" / "scoring_manifest.json")
+    scoring, primary = checked_scoring(root, manifest)
     if report["status"] != "pass" or scoring != report["scoring"]:
         raise ValueError("Production summary requires a passing replay with the same TM-align binary")
-    primary = report["primary_tm_score"]
     rows = paired_rows(proteins, scores, curves, primary)
     summary = cohort_summary(rows)
-    flips = []
-    if not report["parity"]["verified_metric"]:
-        alternative = cohort_summary(paired_rows(proteins, scores, curves, PREDICTED))
-        for observed, other in zip(summary, alternative):
-            if (observed["group"] == "cohort" and "minus" in observed["metric"]
-                    and np.sign(observed["mean"]) != np.sign(other["mean"])):
-                flips.append(dict(observed, predicted_length_mean=other["mean"]))
 
     write_csv(root / "tables" / "paired_comparisons.csv", list(rows[0]), rows)
     write_csv(root / "tables" / "curve_summary.csv", list(summary[0]), summary)
     write_json(root / "comparison_report.json",
-               {"primary_tm_score": primary, "status": "review" if flips else "pass",
-                "normalization_sign_changes": flips})
+               {"primary_tm_score": primary, "status": "pass"})
     draw_comparisons(root, summary)
-    return bool(flips)
+    return False
 
 
 def main():

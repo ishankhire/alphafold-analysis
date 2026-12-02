@@ -23,9 +23,12 @@ README as `random_layer_ablation_README.md` and the category file as
   a more specific record is available for the conditions being reproduced.
 - Experimental PDBs are staged from
   `/work/hdd/bfna/ikhire/thayes/ecod/pdbs/ecod.latest.pdb.tar.gz`.
-- The corrected historical tables are under
-  `/work/hdd/bfna/ikhire/thayes/FINAL_RESULT_CSVS_TRI_END_FIX_PATCHED_FROM_OLD/`.
-  The archived ECOD comparison structures, where restored, live under
+- Replay and production require the validated [full-domain ablation release](../ablation_rescore/README.md)
+  at `/work/hdd/bfna/ikhire/ablations/`. Preparation checks the manifest
+  and hashes of the comparison curves. Scoring uses the release's TM-align
+  binary and `-ter 2`, with the same length normalization as the saved
+  ECOD scores. The earlier smoke scores used the historical TM-align default.
+- The archived ECOD comparison structures, where restored, live under
   `/work/hdd/bfna/ikhire/thayes/ecod/experiments/`.
 
 Set `VIZFOLD_ROOT` to the recovered ablation-capable checkout and
@@ -90,8 +93,7 @@ unablated prediction. Once scoring finishes, run
 Pass `--corrected-predictions` if the corrected historical PDB directory is
 accessible. The report otherwise uses the archived baseline template headers.
 It holds on any parent mismatch, directional curve MAE above 0.03, or absolute
-point difference above 0.10. While score normalization is unresolved, it also
-holds if switching normalization changes the gate. Inspect
+point difference above 0.10 using the released score normalization. Inspect
 `replay_report.json` and `figures/replay_curves.pdf` before production.
 
 ```bash

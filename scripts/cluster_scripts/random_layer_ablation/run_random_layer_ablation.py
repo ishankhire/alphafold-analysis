@@ -12,7 +12,7 @@ import time
 from uuid import uuid4
 
 from random_layer_ablation_common import (
-    COMPONENTS, DATABASE, HISTORICAL, REPLAY, digest, has_content, load_json, parent_chains,
+    COMPONENTS, DATABASE, REPLAY, comparison_protocol, digest, has_content, load_json, parent_chains,
     read_csv, write_json,
 )
 
@@ -142,6 +142,10 @@ def main():
     root = args.root.resolve()
     metadata = root / "metadata"
     manifest = load_json(metadata / "run_manifest.json")
+    if manifest["phase"] != "smoke":
+        protocol = comparison_protocol(Path(manifest["historical"]))
+        if protocol != manifest.get("comparison_protocol"):
+            raise ValueError("A validated full-domain comparison release is required for this run")
     runtime = runtime_signature(args)
     if manifest["mask_sha256"] != digest(metadata / "layer_masks.csv"):
         raise ValueError("Layer manifest differs from preparation")
@@ -149,7 +153,7 @@ def main():
     if manifest["phase"] == "main":
         report = load_json(args.replay_root / "replay_report.json")
         replay_design = load_json(args.replay_root / "metadata" / "run_manifest.json")
-        checked_keys = ("cohort_seed", "eligible_sha256", "categories_sha256", "historical")
+        checked_keys = ("cohort_seed", "eligible_sha256", "categories_sha256", "historical", "comparison_protocol")
         if (report["status"] != "pass" or report["runtime"] != runtime or
                 any(manifest[k] != replay_design[k] for k in checked_keys)):
             raise ValueError("Production requires a passing replay for this cohort and runtime")

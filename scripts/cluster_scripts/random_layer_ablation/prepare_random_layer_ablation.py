@@ -8,9 +8,9 @@ import shutil
 import tarfile
 
 from random_layer_ablation_common import (
-    ALIGNMENT_FILES, CATEGORIES, COMPONENTS, DRAWS, ECOD, FASTA_ROOT, HISTORICAL, LAYERS,
+    ALIGNMENT_FILES, CANONICAL_ABLATIONS, CATEGORIES, COMPONENTS, DRAWS, ECOD, FASTA_ROOT, LAYERS,
     MAIN, MASK_FIELDS, REPLAY, SKIP_COUNTS, SMOKE, TRIANGLE, digest, has_content,
-    historical_curves, parent_chains, read_csv, seed_for, write_csv, write_json,
+    comparison_protocol, historical_curves, parent_chains, read_csv, seed_for, write_csv, write_json,
 )
 
 COHORT_SEED = 20261201
@@ -136,6 +136,7 @@ def stage_references(proteins, archive, root):
 
 
 def prepare(args):
+    protocol = comparison_protocol(args.historical) if args.phase != "smoke" else None
     proteins = cohort(args)
     if args.phase == "main":
         runs = list(main_tasks(proteins))
@@ -178,6 +179,7 @@ def prepare(args):
         "eligible_sha256": digest(args.eligibility), "categories_sha256": digest(args.categories),
         "n_domains": len(selected), "n_predictions": len(runs),
         "historical": str(args.historical.resolve()),
+        "comparison_protocol": protocol,
         "mask_sha256": digest(metadata / "layer_masks.csv"), "skip_counts": list(SKIP_COUNTS),
     }, freeze=True)
     print(f"{root}: {len(selected)} domains, {len(runs)} predictions")
@@ -192,7 +194,7 @@ def main():
     parser.add_argument("--fasta-root", type=Path, default=FASTA_ROOT)
     parser.add_argument("--alignment-root", type=Path, default=ECOD / "alignments")
     parser.add_argument("--archived-experiments", type=Path, default=ECOD / "experiments")
-    parser.add_argument("--historical", type=Path, default=HISTORICAL)
+    parser.add_argument("--historical", type=Path, default=CANONICAL_ABLATIONS)
     parser.add_argument("--reference-archive", type=Path, default=ECOD / "pdbs/ecod.latest.pdb.tar.gz")
     parser.add_argument("--references", type=Path, help="Existing flat experimental PDB directory")
     prepare(parser.parse_args())

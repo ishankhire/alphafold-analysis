@@ -26,6 +26,7 @@ CATEGORIES = {"alpha": 100, "beta": 99, "alpha_beta": 99, "alpha_plus_beta": 100
 ALIGNMENT_FILES = ("bfd_uniclust_hits.a3m", "mgnify_hits.sto", "uniref90_hits.sto", "hhsearch_output.hhr")
 ECOD = Path("/work/hdd/bfna/ikhire/thayes/ecod")
 HISTORICAL = ECOD.parent / "FINAL_RESULT_CSVS_TRI_END_FIX_PATCHED_FROM_OLD"
+CANONICAL_ABLATIONS = ECOD.parents[1] / "ablations"
 EXPERIMENTS = ECOD.parent.parent / "diagnostic_experiments"
 MAIN = EXPERIMENTS / "ecod_random_layer_ablation_v1"
 REPLAY = EXPERIMENTS / "ecod_triangle_ablation_replay_v1"
@@ -81,6 +82,35 @@ def write_json(path, data, *, freeze=False):
 
 def load_json(path):
     return json.loads(path.read_text())
+
+
+def comparison_protocol(root):
+    """Freeze the scoring contract for comparing new masks with released curves."""
+    marker = root / "release_manifest.json"
+    if not marker.is_file():
+        raise ValueError(f"Missing validated ablation release: {marker}")
+    manifest = load_json(marker)
+    scoring = manifest["scoring"]
+    if manifest.get("status") != "validated" or scoring["ter"] != 2:
+        raise ValueError(f"Unsupported ablation comparison release: {marker}")
+    names = [
+        f"{component}_layerwise_{direction}.csv"
+        for component in COMPONENTS for direction in ("fwd", "rev")
+    ]
+    metrics = {scoring["ecod_normalization"][name] for name in names}
+    if len(metrics) != 1:
+        raise ValueError("Comparison curves use different normalization metrics")
+    for name in names:
+        if digest(root / name) != manifest["output_checksums"][name]:
+            raise ValueError(f"Comparison table differs from the published release: {name}")
+    (metric,) = metrics
+    return {
+        "release_sha256": digest(marker),
+        "executable_sha256": scoring["executable_sha256"],
+        "ter": scoring["ter"],
+        "primary_tm_score": {"predicted": "tm_predicted_length",
+                             "reference": "tm_experimental_length"}[metric],
+    }
 
 
 def historical_curves(root, components):

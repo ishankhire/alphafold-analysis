@@ -6,6 +6,12 @@ MSA MLPs (`msa_transition`), and the combined TMU + triangle-attention
 four-panel horizontal Pair Transition/MSA MLP summary are supplied as both PNG
 and PDF.
 
+The existing figures use the historical standalone tables in
+`delta_files/layerwise_ablation_csvs/`. Future generation defaults to
+`delta_files/ablation_full_domain_v1/` once its validated release manifest
+is available. The scoring change and archive locations are documented in
+the [rescoring workflow](../../../../scripts/cluster_scripts/ablation_rescore/README.md).
+
 The ablation inputs contain 554 proteins. These plots use the frozen 552-protein
 protocol-2.0 regression cohort and exclude ECOD proteins 000196893, 001681437. Every graph
 plots all 552 retained proteins as thin, semi-transparent gray lines. The thicker
