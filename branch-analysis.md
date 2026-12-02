@@ -2750,3 +2750,19 @@ for rewriting. Overleaf commit `2548762`.
 Added the 32-domain random-mask workflow and a separate three-domain FWD/REV
 replay. It preserves inference PDBs, verifies per-layer ablation events and
 records both TM-align normalizations. Production requires a passing replay.
+
+## Session: 2026-12-01 — main_v5 reconstruction TM-scores switched to SMACOF
+
+Added `scripts/multi_protein/generate_smacof_tm_score_figures.py`. It reads the observed rows of
+`smacof_error_decomposition_5fold_v1/tables/decomposition_per_protein.csv.gz` (TMscore program,
+fixed residue correspondence, best of mirror images, vs OpenFold's final prediction) and writes, with
+the sept_2 style and bootstrap, `delta_files/publication_plots/smacof_tm_score_v1/`: the main TM-score
+figure, the per-probe individual-trajectory figure, a SMACOF stress panel and source tables
+(per-protein values, summary, first layer above each TM threshold). All four probes are above 0.5 at
+layer 0 (0.54–0.61), above 0.7 by layers 9–15, above 0.9 by layers 34–44, and 0.90–0.97 at layer 47.
+
+Overleaf commit `9bba762`: in `main_v5.tex`, the old classical-MDS figures were deleted and replaced, the
+reconstruction Methods paragraph was rewritten (classical-MDS start, SMACOF, TMscore), and the Results
+numbers were updated; in the supplement, the TM-score trajectory figure and the stress panel were swapped.
+New text is purple (`\newtext`); rewritten stress sentences are red. The supplement's own MDS section
+still describes classical MDS with Kabsch alignment.

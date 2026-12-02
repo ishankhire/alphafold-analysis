@@ -1,0 +1,21 @@
+analysis_name,model,threshold,first_layer_mean_above,stays_above_after
+shared_ols_base256,Shared linear,0.5,0,True
+shared_ols_base256,Shared linear,0.6,9,True
+shared_ols_base256,Shared linear,0.7,15,True
+shared_ols_base256,Shared linear,0.8,34,True
+shared_ols_base256,Shared linear,0.9,44,True
+per_protein_ols_base256,Per-protein linear,0.5,0,True
+per_protein_ols_base256,Per-protein linear,0.6,0,True
+per_protein_ols_base256,Per-protein linear,0.7,9,True
+per_protein_ols_base256,Per-protein linear,0.8,15,True
+per_protein_ols_base256,Per-protein linear,0.9,34,True
+shared_xgboost_base256_fixed_s4,XGBoost,0.5,0,True
+shared_xgboost_base256_fixed_s4,XGBoost,0.6,5,True
+shared_xgboost_base256_fixed_s4,XGBoost,0.7,11,True
+shared_xgboost_base256_fixed_s4,XGBoost,0.8,16,True
+shared_xgboost_base256_fixed_s4,XGBoost,0.9,35,True
+sequence_gated_ols_base256,Sequence gated,0.5,0,True
+sequence_gated_ols_base256,Sequence gated,0.6,9,True
+sequence_gated_ols_base256,Sequence gated,0.7,15,True
+sequence_gated_ols_base256,Sequence gated,0.8,22,True
+sequence_gated_ols_base256,Sequence gated,0.9,42,True
