@@ -17,8 +17,10 @@ from ablation_rescore import (
 
 CAMEO_CONTROLS = ("7ppp_A", "7poh_B")
 RANGE_FIELDS = ("dataset", "protein", "condition", "layer", "selected_normalization",
-                "historical", "legacy", "full_domain", "delta", "legacy_delta")
-MEAN_FIELDS = ("condition", "layer", "cohort", "n_proteins", "mean_legacy", "mean_full_domain", "delta")
+                "historical", "legacy", "full_domain", "delta", "legacy_replay_delta", "ter_delta")
+MEAN_FIELDS = ("condition", "layer", "cohort", "n_proteins",
+               "mean_historical", "mean_full_domain", "delta")
+SCORE_PRECISION = 1.0001e-5
 
 
 def load_scores(work, *, complete=True):
@@ -171,7 +173,7 @@ def impact_summary(old, new):
                 )))
 
 
-def construct_release(staged, scored, historical, qc, normalization, parity_evidence):
+def construct_release(staged, scored, historical, qc, normalization, parity_evidence, parity_path):
     groups = list(cell_groups(scored))
     new = {path: {key: dict(row) for key, row in table.items()} for path, table in historical.items()}
     ledger = []
@@ -196,7 +198,7 @@ def construct_release(staged, scored, historical, qc, normalization, parity_evid
             updated[target] = str(full)
         ledger.append(dict(table=table, **dict(zip(RANGE_FIELDS, (
             source, protein, initial["experiment"], layer, metric, old, legacy, full,
-            full - old, legacy - old,
+            full - old, legacy - old, full - legacy,
         )))))
     cell_counts = Counter("global" if r["layer"] == "" else "structure_module" if r["condition"] == SM
                           else "layerwise" for r in ledger)
@@ -244,6 +246,8 @@ def construct_release(staged, scored, historical, qc, normalization, parity_evid
             "scored_controls": sum(row["purpose"] == "control" for row in scored),
             "corrected_cells_by_family": cell_counts, "changed_split_table_values": changed_fields,
             "historical_parity": parity_evidence,
+            "historical_parity_path": str(parity_path),
+            "historical_parity_sha256": digest(parity_path),
         },
     }
     marker = staged / "release_manifest.json"
@@ -253,18 +257,32 @@ def construct_release(staged, scored, historical, qc, normalization, parity_evid
 
 
 def historical_normalization(parity):
-    """Require the prediction-first convention used in the original ECOD scorers."""
-    stats = defaultdict(lambda: Counter(matched=0, informative=0, failed=0, checked=0))
+    """Check archive mappings and measure replay variation under historical normalization."""
+    groups = defaultdict(list)
     for row in parity:
-        report = stats[row["table"]]
-        report["checked"] += 1
-        if abs(row["delta_predicted"]) <= 1.0001e-5:
-            report["matched"] += 1
-            if abs(row["delta_reference"]) > 1.0001e-5:
-                report["informative"] += 1
-        else:
-            report["failed"] += 1
-    return dict(stats)
+        raw_mean = row["raw_tm_mean"]
+        if ((raw_mean is None and row["table"] != f"{SM}.csv")
+                or (raw_mean is not None and abs(row["raw_minus_historical"]) > SCORE_PRECISION)):
+            raise ValueError(f"Historical archive evidence disagrees or is unavailable: {row}")
+        groups[row["table"]].append(row)
+    stats = {}
+    for table, rows in groups.items():
+        prediction_errors = [abs(row["delta_predicted"]) for row in rows]
+        reference_errors = [abs(row["delta_reference"]) for row in rows]
+        prediction_wins = sum(p + SCORE_PRECISION < r for p, r in zip(prediction_errors, reference_errors))
+        reference_wins = sum(r + SCORE_PRECISION < p for p, r in zip(prediction_errors, reference_errors))
+        if prediction_wins <= reference_wins:
+            raise ValueError(f"Historical scores do not establish prediction-length normalization: {table}")
+        stats[table] = {
+            "checked": len(rows),
+            "raw_archive_matches": sum(row["raw_tm_mean"] is not None for row in rows),
+            "prediction_length_closer": prediction_wins,
+            "reference_length_closer": reference_wins,
+            "replay_outside_precision": sum(error > SCORE_PRECISION for error in prediction_errors),
+            "replay_mean_absolute_difference": statistics.mean(prediction_errors),
+            "replay_max_absolute_difference": max(prediction_errors),
+        }
+    return stats
 
 
 def publish(staged, work):
@@ -318,12 +336,10 @@ def main():
     if args.partial:
         parser.error("A partial audit cannot validate a release")
     evidence = historical_normalization(parity)
-    if failed := {key: value["failed"] for key, value in evidence.items() if value["failed"]}:
-        raise ValueError(f"Historical parity needs investigation before release: {failed}")
     normalization = dict.fromkeys(evidence, "predicted")
     if set(normalization) != set(historical):
         raise ValueError("Missing historical normalization checks")
-    construct_release(args.stage, scored, historical, qc, normalization, evidence)
+    construct_release(args.stage, scored, historical, qc, normalization, evidence, path)
     if args.publish:
         publish(args.stage, args.work)
 

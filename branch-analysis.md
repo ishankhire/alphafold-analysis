@@ -6,8 +6,10 @@ Added the CPU-only release workflow and audited all 554 references. Ten
 ECOD references have internal TER truncation. The two regression-only
 exclusions have expected missing X coordinates, checked separately.
 Delta scoring uses checkpointed tables and a checksum-verified PACE
-inventory. Publication targets the flat `/work/hdd/bfna/ikhire/ablations/`
-directory, with the historical tables retained.
+inventory. Job `24874787` published 36 validated CSVs directly under
+`/work/hdd/bfna/ikhire/ablations/`. The checksum-verified mirror is
+`delta_files/ablation_full_domain_v1/`, and the historical tables remain
+available.
 
 ## Session: 2026-12-01 — Average within-protein ablation correlations
 

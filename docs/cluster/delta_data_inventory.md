@@ -87,8 +87,9 @@ Copy scripts and logs are in `/work/hdd/bfna/ikhire/` (`copy_*.sh`,
 
 The [rescoring workflow](../../scripts/cluster_scripts/ablation_rescore/README.md)
 uses the saved ECOD outputs and PACE to fill missing prediction paths.
-The canonical destination is `/work/hdd/bfna/ikhire/ablations/`, with a
-flat layout and `release_manifest.json` as its completion marker. The
+The canonical collection is complete at `/work/hdd/bfna/ikhire/ablations/`,
+with a flat layout and `release_manifest.json` as its completion marker
+(publication job `24874787`). The
 work directory, including staged PDBs, is
 `/work/hdd/bfna/ikhire/diagnostic_experiments/ablation_full_domain_v1/`.
 

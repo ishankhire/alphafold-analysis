@@ -12,6 +12,23 @@ all CSVs. The immutable historical inputs are
 Use the standalone triangle tables as the historical scores. The old
 layerwise master predates the patched standalone triangle columns.
 
+## Published validation
+
+Delta jobs `24874777` and `24874787` validated and published 36 CSVs
+with a checksum manifest. The release re-scores 7,630 saved predictions
+for 7,350 eligible cells. All 8,329 cells with raw archive records agree
+with the historical tables. The archived structure-module table supplies
+the remaining 581 historical cells. Prediction-length normalization is
+better supported in every table.
+
+The legacy replay differs beyond recorded precision in 841 of 8,910
+cells, with mean absolute difference 0.000212 and maximum 0.02222. All
+1,648 control predictions have identical scores in both TER modes. For
+the affected cells, the same-binary full-domain correction averages
++0.08293. Replay drift contributes at most 0.000044 to any full-cohort mean.
+`corrected_cells.csv` records each effect separately. The release manifest
+records the parity report's path and hash for the underlying evidence.
+
 ## Delta execution
 
 Deploy `ablation_rescore.py`, `publish_ablation_rescore.py`, and

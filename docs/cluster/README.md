@@ -195,8 +195,9 @@ is not interchangeable with allocation accounting.
 ## Layerwise ablation CSV source
 
 The [full-domain scoring workflow](../../scripts/cluster_scripts/ablation_rescore/README.md)
-publishes directly to `/work/hdd/bfna/ikhire/ablations/`. The copy helper
-uses that directory once `release_manifest.json` exists. The release
+published directly to `/work/hdd/bfna/ikhire/ablations/`. The copy helper
+uses that directory, and the local mirror is under
+`delta_files/ablation_full_domain_v1/`. The release
 retains 554 source proteins, and regression-aligned plots select the
 existing 552-protein cohort.
 

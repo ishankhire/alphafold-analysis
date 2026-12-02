@@ -13,6 +13,7 @@ sys.path[:0] = [
 ]
 
 from ablation_rescore import ca_coordinates, global_path, layer_path, source_tables, tasks
+from publish_ablation_rescore import historical_normalization
 from random_layer_ablation_common import COMPONENTS, comparison_protocol, digest
 
 
@@ -66,3 +67,24 @@ def test_random_comparison_rejects_changed_release(tmp_path):
     (tmp_path / names[0]).write_text("different example")
     with pytest.raises(ValueError, match="differs from the published"):
         comparison_protocol(tmp_path)
+
+
+def test_archive_mapping_distinguishes_replay_drift_from_an_input_error():
+    row = {
+        "table": "ablate_msa_col_layerwise_fwd.csv",
+        "raw_tm_mean": 0.1,
+        "raw_minus_historical": 0.0,
+        "delta_predicted": -0.002,
+        "delta_reference": 0.014,
+    }
+    stats = historical_normalization([row])[row["table"]]
+    assert stats["raw_archive_matches"] == 1
+    assert stats["replay_outside_precision"] == 1
+    assert stats["replay_max_absolute_difference"] == 0.002
+
+    with pytest.raises(ValueError, match="archive evidence"):
+        historical_normalization([dict(row, raw_minus_historical=0.04)])
+    with pytest.raises(ValueError, match="archive evidence"):
+        historical_normalization([dict(row, raw_tm_mean=None)])
+    with pytest.raises(ValueError, match="normalization"):
+        historical_normalization([dict(row, delta_reference=0.0)])

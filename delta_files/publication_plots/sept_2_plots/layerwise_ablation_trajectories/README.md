@@ -8,8 +8,7 @@ and PDF.
 
 The existing figures use the historical standalone tables in
 `delta_files/layerwise_ablation_csvs/`. Future generation defaults to
-`delta_files/ablation_full_domain_v1/` once its validated release manifest
-is available. The scoring change and archive locations are documented in
+`delta_files/ablation_full_domain_v1/`. The scoring change and archive locations are documented in
 the [rescoring workflow](../../../../scripts/cluster_scripts/ablation_rescore/README.md).
 
 The ablation inputs contain 554 proteins. These plots use the frozen 552-protein
