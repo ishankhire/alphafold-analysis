@@ -1,0 +1,8 @@
+{
+  "decision": "accept held replay; run production",
+  "decided_by": "user",
+  "date": "2026-12-03",
+  "replay_report_sha256": "eee6d5e9341d545b12efd72befb50805929761d08a42b188f5e1dc353ea7029c",
+  "criteria_failed": ["curve_threshold"],
+  "reason": "Failures sit at the REV collapse points (000001920 k=16; 000008857 k=16-24), where outputs are sensitive to GPU nondeterminism. The historical pipeline was itself nondeterministic: its baseline run1-run3 PDBs all differ, old run1 vs replay unablated (0.03-0.07 A RMSD) matches old run1 vs old run2 (0.04-0.06 A), and historical repeated 48-layer ablations vary by up to 0.06 TM-score (e.g. 000002873 tri+msa_row 0.341/0.342/0.402). All 291 template checks match. Not directly tested: repeat runs at the failing layerwise points."
+}

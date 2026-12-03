@@ -30,8 +30,11 @@ Baseline TM is the zero-recycle global baseline (`global__baseline_global_layers
 For 000004796, 000007068 and 001291870 the FASTA has 1–12 residues the
 structure lacks, so the predicted junction distance was not measured.
 
-**Decision (2026-12-02):** keep all ten in every analysis; do not rerun. A
-methods sentence noting them has been drafted but not yet added to the paper.
+**Decision: TBD.** Whether to keep, drop or rerun these ten in the existing
+analyses is open (a 2026-12-02 "keep all ten" decision was reopened). The
+random layer ablation production cohort replaced its one sampled flagged domain,
+000009122, with 000008762; see the
+[workflow README](../../scripts/cluster_scripts/random_layer_ablation/README.md).
 
 ## Unresolved
 

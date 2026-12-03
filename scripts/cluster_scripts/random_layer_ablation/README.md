@@ -3,7 +3,10 @@
 Sample eight eligible domains from each ECOD category. Each protein and
 component gets four independently seeded permutations. Nested prefixes skip
 2, 4, 8, 16, 24, and 32 layers. Each mask produces one unrelaxed PDB. A fixed
-per-domain data seed controls MSA sampling. The archived FWD and REV scores
+per-domain data seed controls MSA sampling. Production swaps any sampled domain listed
+in [suspicious proteins](../../../docs/analysis/suspicious_proteins.md) for a
+seeded draw from the same class with 300–440 residues; 000009122 became
+000008762. The smoke and replay manifests keep the original sample. The archived FWD and REV scores
 are evaluated at the matching skip count using the same domains.
 
 ## Inputs and deployment
@@ -94,7 +97,10 @@ Pass `--corrected-predictions` if the corrected historical PDB directory is
 accessible. The report otherwise uses the archived baseline template headers.
 It holds on any parent mismatch, directional curve MAE above 0.03, or absolute
 point difference above 0.10 using the released score normalization. Inspect
-`replay_report.json` and `figures/replay_curves.pdf` before production.
+`replay_report.json` and `figures/replay_curves.pdf` before production. To accept a held replay, write
+`replay_override.json` in the replay root with the decision, the reason and
+`replay_report_sha256` (the report's SHA-256). The worker accepts only an
+override that matches the current report.
 
 ```bash
 production_job=$(sbatch --parsable --array=0-31%8 --mail-user="${CLUSTER_NOTICE_EMAIL:?}" \

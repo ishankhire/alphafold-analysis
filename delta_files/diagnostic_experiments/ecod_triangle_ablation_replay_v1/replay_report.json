@@ -1,0 +1,5364 @@
+{
+  "criteria_failed": {
+    "curve_threshold": true,
+    "template_parents": false
+  },
+  "curve_errors": {
+    "tm_experimental_length": [
+      {
+        "direction": "fwd",
+        "mae": 0.014578125000000013,
+        "max_absolute_delta": 0.03886999999999999,
+        "protein_id": "000001920"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.019754375,
+        "max_absolute_delta": 0.30346,
+        "protein_id": "000001920"
+      },
+      {
+        "direction": "fwd",
+        "mae": 0.02073541666666667,
+        "max_absolute_delta": 0.08682999999999999,
+        "protein_id": "000002873"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.01926916666666667,
+        "max_absolute_delta": 0.08106000000000001,
+        "protein_id": "000002873"
+      },
+      {
+        "direction": "fwd",
+        "mae": 0.004790208333333327,
+        "max_absolute_delta": 0.03497,
+        "protein_id": "000008857"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.041792083333333334,
+        "max_absolute_delta": 0.31764,
+        "protein_id": "000008857"
+      }
+    ],
+    "tm_predicted_length": [
+      {
+        "direction": "fwd",
+        "mae": 0.006149375000000001,
+        "max_absolute_delta": 0.040580000000000005,
+        "protein_id": "000001920"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.016535000000000005,
+        "max_absolute_delta": 0.29967000000000005,
+        "protein_id": "000001920"
+      },
+      {
+        "direction": "fwd",
+        "mae": 0.02073541666666667,
+        "max_absolute_delta": 0.08682999999999999,
+        "protein_id": "000002873"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.01926916666666667,
+        "max_absolute_delta": 0.08106000000000001,
+        "protein_id": "000002873"
+      },
+      {
+        "direction": "fwd",
+        "mae": 0.004790208333333327,
+        "max_absolute_delta": 0.03497,
+        "protein_id": "000008857"
+      },
+      {
+        "direction": "rev",
+        "mae": 0.041792083333333334,
+        "max_absolute_delta": 0.31764,
+        "protein_id": "000008857"
+      }
+    ]
+  },
+  "primary_tm_score": "tm_predicted_length",
+  "runtime": {
+    "chunk_above": 440,
+    "kalign": "/work/hdd/bfna/ikhire/diagnostic_experiments/ecod_random_layer_ablation_smoke_v1/runtime/openfold/bin/kalign",
+    "kalign_sha256": "169d5f3989a264bb6d8faf77dc681a54fc0352b00e82c9cc53d8525bd471f79e",
+    "max_template_date": "2025-12-01",
+    "openfold_python": "/work/hdd/bfna/ikhire/diagnostic_experiments/ecod_random_layer_ablation_smoke_v1/runtime/openfold_cuda116",
+    "openfold_runtime_id": "5ab4a8c937571fdeed34d68769efa787d393f868be71b22d12c86b1c8c13aedf",
+    "passes": 1,
+    "preset": "model_1_ptm",
+    "skip_relaxation": true,
+    "templates": "/work/hdd/rhaas/SUP-5301/database/pdb_mmcif/mmcif_files",
+    "vizfold": "/work/hdd/bfna/ikhire/diagnostic_experiments/ecod_random_layer_ablation_smoke_v1/runtime/vizfold-main",
+    "vizfold_files": {
+      "openfold/config.py": "7a555d10275d7dd8a7a1ca1dbe92219d6a950890013bbfdb2ed931f724a1a8fb",
+      "openfold/data/input_pipeline.py": "a67745021433e36586e40cbe26b5f67cb39d05a0bc8707a4d790ef86c409957f",
+      "openfold/model/evoformer.py": "00852b54093a69b46757ece277070e8c09b2c5d20f95602344f0cdfeb920cbbd",
+      "openfold/model/model.py": "7eb541bb2c962a85cae0efe935fa8fb8e73482ded05fee980b4d589f68616b65",
+      "run_pretrained_openfold.py": "e119afcf47aeabd7c7877efc0b0c6c2866fd905d314c7b7c9a145b7d12364e0c"
+    },
+    "weights_path": "/work/hdd/rhaas/SUP-5301/database/params/params_model_1_ptm.npz",
+    "weights_sha256": "5e564f79af5bcd54ccef6e2a6bb0ff01015d01650ebc41d4575e35f0de9ecc84"
+  },
+  "scoring": {
+    "algorithm": "TM-align",
+    "argument_order": [
+      "prediction",
+      "experimental"
+    ],
+    "comparison_protocol": {
+      "executable_sha256": "a24036f3f0c5ee010287150b2f70c886b2da5f0f1da3b276fde9d628197e8fdf",
+      "primary_tm_score": "tm_predicted_length",
+      "release_sha256": "a899f27d56f7d293ebafea9b47447fe2494e6ef2560d2b0c7ef03539f6697875",
+      "ter": 2
+    },
+    "executable": "/work/hdd/bfna/ikhire/diagnostic_experiments/ecod_random_layer_ablation_smoke_v1/runtime/openfold/bin/TMalign",
+    "executable_sha256": "a24036f3f0c5ee010287150b2f70c886b2da5f0f1da3b276fde9d628197e8fdf",
+    "ter": 2
+  },
+  "status": "hold",
+  "template_checks": [
+    {
+      "direction": "unablated",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__baseline__unablated__k00"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k01"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k01"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k02"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k02"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k03"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k03"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k04"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k04"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k05"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k05"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k06"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k06"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k07"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k07"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k08"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k08"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k09"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k09"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k10"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k10"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k11"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k11"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k12"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k12"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k13"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k13"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k14"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k14"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k15"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k15"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k16"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k16"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k17"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k17"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k18"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k18"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k19"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k19"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k20"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k20"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k21"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k21"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k22"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k22"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k23"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k23"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k24"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k24"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k25"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k25"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k26"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k26"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k27"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k27"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k28"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k28"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k29"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k29"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k30"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k30"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k31"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k31"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k32"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k32"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k33"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k33"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k34"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k34"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k35"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k35"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k36"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k36"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k37"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k37"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k38"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k38"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k39"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k39"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k40"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k40"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k41"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k41"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k42"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k42"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k43"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k43"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k44"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k44"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k45"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k45"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k46"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k46"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k47"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k47"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000002873/000002873_baseline_global_layers_0_to_47_run1/predictions/000002873_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "4c3x_H",
+        "2lfc_A",
+        "1qo8_D",
+        "1d4c_D"
+      ],
+      "run_id": "000002873__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    },
+    {
+      "direction": "unablated",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__baseline__unablated__k00"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k01"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k01"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k02"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k02"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k03"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k03"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k04"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k04"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k05"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k05"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k06"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k06"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k07"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k07"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k08"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k08"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k09"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k09"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k10"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k10"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k11"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k11"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k12"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k12"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k13"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k13"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k14"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k14"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k15"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k15"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k16"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k16"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k17"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k17"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k18"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k18"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k19"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k19"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k20"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k20"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k21"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k21"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k22"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k22"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k23"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k23"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k24"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k24"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k25"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k25"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k26"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k26"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k27"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k27"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k28"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k28"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k29"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k29"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k30"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k30"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k31"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k31"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k32"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k32"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k33"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k33"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k34"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k34"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k35"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k35"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k36"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k36"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k37"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k37"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k38"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k38"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k39"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k39"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k40"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k40"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k41"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k41"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k42"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k42"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k43"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k43"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k44"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k44"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k45"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k45"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k46"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k46"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k47"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k47"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000001920/000001920_baseline_global_layers_0_to_47_run1/predictions/000001920_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "1dqv_A",
+        "5kj8_E",
+        "3rpb_A",
+        "6ank_B"
+      ],
+      "run_id": "000001920__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    },
+    {
+      "direction": "unablated",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__baseline__unablated__k00"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k01"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k01"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k02"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k02"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k03"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k03"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k04"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k04"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k05"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k05"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k06"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k06"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k07"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k07"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k08"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k08"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k09"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k09"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k10"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k10"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k11"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k11"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k12"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k12"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k13"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k13"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k14"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k14"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k15"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k15"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k16"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k16"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k17"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k17"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k18"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k18"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k19"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k19"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k20"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k20"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k21"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k21"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k22"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k22"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k23"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k23"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k24"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k24"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k25"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k25"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k26"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k26"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k27"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k27"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k28"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k28"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k29"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k29"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k30"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k30"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k31"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k31"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k32"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k32"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k33"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k33"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k34"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k34"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k35"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k35"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k36"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k36"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k37"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k37"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k38"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k38"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k39"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k39"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k40"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k40"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k41"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k41"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k42"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k42"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k43"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k43"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k44"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k44"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k45"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k45"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k46"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k46"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__fwd__k47"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__rev__k47"
+    },
+    {
+      "direction": "fwd",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    },
+    {
+      "direction": "rev",
+      "expected": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "historical_pdb": "/work/hdd/bfna/ikhire/thayes/ecod/experiments/000008857/000008857_baseline_global_layers_0_to_47_run1/predictions/000008857_model_1_ptm_unrelaxed.pdb",
+      "match": true,
+      "observed": [
+        "3vup_B",
+        "5y6t_A",
+        "4oou_A",
+        "4qp0_A"
+      ],
+      "run_id": "000008857__ablate_tri_start_ablate_tri_end_ablate_tmu__both__k48"
+    }
+  ]
+}

@@ -2817,3 +2817,24 @@ reconstruction Methods paragraph was rewritten (classical-MDS start, SMACOF, TMs
 numbers were updated; in the supplement, the TM-score trajectory figure and the stress panel were swapped.
 New text is purple (`\newtext`); rewritten stress sentences are red. The supplement's own MDS section
 still describes classical MDS with Kabsch alignment.
+
+## Session: 2026-12-02 — Random layer ablations: replay submitted, flagged domain swapped
+
+Replay submitted on Delta (array `24879985`, scoring `24879986`). Production
+(`ecod_random_layer_ablation_v1`) now replaces the discontinuous domain
+000009122 with a seeded same-class draw of 300–440 residues (000008762); the
+other 31 domains' masks are unchanged. The superseded production metadata was
+moved to `metadata_superseded_20261202/`. The ten-domain keep/drop decision in
+`docs/analysis/suspicious_proteins.md` is now TBD.
+
+## Session: 2026-12-03 — Random layer ablations: replay held, production submitted
+
+Replay finished (288/288 scored) but held on the curve threshold: REV collapse
+points differ by up to 0.32 (000001920 k=16; 000008857 k=16–24; MAE 0.042 on
+000008857 REV). Templates all match. The historical pipeline is itself
+nondeterministic (baseline run1–run3 PDBs differ; old-vs-new ≈ old-vs-old RMSD;
+repeat 48-layer ablations vary by up to 0.06 TM), so the user accepted the replay.
+The worker now also accepts a `replay_override.json` tied to the held report's
+hash; the report itself stays `hold`. Production submitted: array `24908029`
+(32 tasks, %8, 2 h), scoring `24908031`. Local copy of replay outputs under
+`delta_files/diagnostic_experiments/ecod_triangle_ablation_replay_v1/`.

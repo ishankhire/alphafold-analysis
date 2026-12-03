@@ -14,9 +14,18 @@ from random_layer_ablation_common import (
 )
 
 COHORT_SEED = 20261201
+# Discontinuous ECOD domains whose FASTA fuses the segments, plus one suspected
+# case (docs/analysis/suspicious_proteins.md). Production swaps any sampled one
+# for a seeded draw of similar length from the same class; the frozen smoke and
+# replay manifests keep the original sample.
+FLAGGED = frozenset((
+    "000000464", "000002735", "000004796", "000007068", "000008710", "000008876",
+    "000009122", "001291870", "001349406", "001843702", "001312438",
+))
+REPLACEMENT_LENGTH = (300, 440)  # Up to the chunking threshold in the worker
 
 
-def cohort(args):
+def population(args):
     eligible = {
         row["protein_id"] for row in read_csv(args.eligibility)
         if row["source"] == "ecod" and row["eligibility_status"] == "eligible"
@@ -25,23 +34,54 @@ def cohort(args):
     counts = Counter(categories[pid]["category"] for pid in eligible)
     if counts != CATEGORIES:
         raise ValueError(f"Unexpected eligible ECOD category counts: {counts}")
+    return eligible, categories
 
+
+def protein_record(pid, categories, args):
+    fasta = args.fasta_root / f"{pid}.fasta"
+    alignments = args.alignment_root / pid
+    old_baseline = args.archived_experiments / pid / f"{pid}_baseline_global_layers_0_to_47_run1"
+    old_baseline = old_baseline / "predictions" / f"{pid}_model_1_ptm_unrelaxed.pdb"
+    return {
+        "protein_id": pid, "category": categories[pid]["category"],
+        "length": int(categories[pid]["length"]), "cohort_seed": COHORT_SEED,
+        "fasta_path": str(fasta.resolve()), "alignment_path": str(alignments.resolve()),
+        "archived_baseline_pdb": str(old_baseline.resolve()),
+    }
+
+
+def cohort(args):
+    eligible, categories = population(args)
     result = {}
     rng = random.Random(COHORT_SEED)
     for category in CATEGORIES:
         candidates = sorted(pid for pid in eligible if categories[pid]["category"] == category)
         for pid in rng.sample(candidates, 8):
-            fasta = args.fasta_root / f"{pid}.fasta"
-            alignments = args.alignment_root / pid
-            old_baseline = args.archived_experiments / pid / f"{pid}_baseline_global_layers_0_to_47_run1"
-            old_baseline = old_baseline / "predictions" / f"{pid}_model_1_ptm_unrelaxed.pdb"
-            result[pid] = {
-                "protein_id": pid, "category": category, "length": int(categories[pid]["length"]),
-                "cohort_seed": COHORT_SEED, "fasta_path": str(fasta.resolve()),
-                "alignment_path": str(alignments.resolve()),
-                "archived_baseline_pdb": str(old_baseline.resolve()),
-            }
+            result[pid] = protein_record(pid, categories, args)
     return result
+
+
+def replace_flagged(proteins, args):
+    """Swap flagged domains without disturbing the rest of the seeded sample."""
+    eligible, categories = population(args)
+    curves = historical_curves(args.historical, list(COMPONENTS))
+    low, high = REPLACEMENT_LENGTH
+    replacements = {}
+    for pid in sorted(set(proteins) & FLAGGED):
+        category = proteins.pop(pid)["category"]
+        pool = sorted(
+            candidate for candidate in eligible
+            if categories[candidate]["category"] == category and candidate not in FLAGGED
+            and candidate not in proteins and low <= int(categories[candidate]["length"]) <= high
+            and all((candidate, component, direction) in curves
+                    for component in COMPONENTS for direction in ("fwd", "rev"))
+        )
+        if not pool:
+            raise ValueError(f"No replacement candidates for {pid}")
+        new = random.Random(seed_for("ecod-ablation-v1-replacement", pid)).choice(pool)
+        proteins[new] = protein_record(new, categories, args)
+        replacements[pid] = new
+    return replacements
 
 
 def task(pid, component, condition, draw, layers, mask_seed=""):
@@ -138,7 +178,10 @@ def stage_references(proteins, archive, root):
 def prepare(args):
     protocol = comparison_protocol(args.historical) if args.phase != "smoke" else None
     proteins = cohort(args)
+    extra = {}
     if args.phase == "main":
+        extra = {"replacements": replace_flagged(proteins, args), "flagged": sorted(FLAGGED),
+                 "replacement_length": list(REPLACEMENT_LENGTH)}
         runs = list(main_tasks(proteins))
     elif args.phase == "replay":
         trio = replay_proteins(proteins, historical_curves(args.historical, [TRIANGLE]))
@@ -181,6 +224,7 @@ def prepare(args):
         "historical": str(args.historical.resolve()),
         "comparison_protocol": protocol,
         "mask_sha256": digest(metadata / "layer_masks.csv"), "skip_counts": list(SKIP_COUNTS),
+        **extra,
     }, freeze=True)
     print(f"{root}: {len(selected)} domains, {len(runs)} predictions")
 

@@ -151,10 +151,16 @@ def main():
         raise ValueError("Layer manifest differs from preparation")
 
     if manifest["phase"] == "main":
-        report = load_json(args.replay_root / "replay_report.json")
+        report_path = args.replay_root / "replay_report.json"
+        report = load_json(report_path)
         replay_design = load_json(args.replay_root / "metadata" / "run_manifest.json")
         checked_keys = ("cohort_seed", "eligible_sha256", "categories_sha256", "historical", "comparison_protocol")
-        if (report["status"] != "pass" or report["runtime"] != runtime or
+        accepted = report["status"] == "pass"
+        override = args.replay_root / "replay_override.json"
+        if not accepted and override.is_file():
+            # A recorded decision to accept this exact held report
+            accepted = load_json(override).get("replay_report_sha256") == digest(report_path)
+        if (not accepted or report["runtime"] != runtime or
                 any(manifest[k] != replay_design[k] for k in checked_keys)):
             raise ValueError("Production requires a passing replay for this cohort and runtime")
 
