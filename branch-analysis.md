@@ -37,6 +37,20 @@ inventory. Job `24874787` published 36 validated CSVs directly under
 `delta_files/ablation_full_domain_v1/`, and the historical tables remain
 available.
 
+## Session: 2026-12-02 — Show per-protein spread in ablation lag panels
+
+The two lag panels in each `mean_per_protein/` figure now draw every
+protein's own Pearson r against lag as a thin line, with the mean in bold.
+The top two panels, `cohort_mean/` and all three CSVs are unchanged. The
+regeneration used `LAYERWISE_ABLATION_CSV_DIR=delta_files/layerwise_ablation_csvs`
+to keep the 2026-12-01 inputs. The script now defaults to the full-domain scores,
+which change every correlation.
+Raw-curve r is tight for most ablations (lag-0 SD 0.06–0.18). MSA row attention
+is the exception (SD 0.42) because its ablation gap is close to zero, so its r
+mostly reflects noise. Change correlations spread ±0.1–0.2 around a mean near
+zero. The Pair Transition peak at −6 (mean 0.31, SD 0.22) is positive for 91% of
+proteins.
+
 ## Session: 2026-12-01 — Average within-protein ablation correlations
 
 Moved the cohort-mean figures to `cohort_mean/` under

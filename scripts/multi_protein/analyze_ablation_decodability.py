@@ -85,15 +85,29 @@ def lagged_pearson(gap: np.ndarray, r2: np.ndarray, lag: int) -> tuple[int, floa
     return gap_slice.stop - gap_slice.start, float(r)
 
 
-def mean_protein_pearson(gaps: np.ndarray, r2: np.ndarray, lag: int) -> tuple[int, float]:
-    """Average within-protein Pearson r over proteins with variable paired curves."""
+def protein_pearson(gaps: np.ndarray, r2: np.ndarray, lag: int) -> np.ndarray:
+    """Within-protein Pearson r; NaN where either paired curve is constant."""
     gap_slice, r2_slice = lag_slices(gaps.shape[1], lag)
     x, y = gaps[:, gap_slice], r2[:, r2_slice]
     valid = (np.ptp(x, axis=1) > 0) & (np.ptp(y, axis=1) > 0)
+    coefficients = np.full(len(gaps), np.nan)
+    if valid.any():
+        coefficients[valid] = pearsonr(x[valid], y[valid], axis=1).statistic
+    return coefficients
+
+
+def protein_lag_matrix(gaps: np.ndarray, r2: np.ndarray) -> np.ndarray:
+    """Per-protein Pearson r with shape (proteins, lags)."""
+    return np.column_stack([protein_pearson(gaps, r2, lag) for lag in LAGS])
+
+
+def mean_protein_pearson(gaps: np.ndarray, r2: np.ndarray, lag: int) -> tuple[int, float]:
+    """Average within-protein Pearson r over proteins with variable paired curves."""
+    coefficients = protein_pearson(gaps, r2, lag)
+    valid = np.isfinite(coefficients)
     if not valid.any():
         return 0, np.nan
-    coefficients = pearsonr(x[valid], y[valid], axis=1).statistic
-    return int(valid.sum()), float(coefficients.mean())
+    return int(valid.sum()), float(coefficients[valid].mean())
 
 
 def mean_protein_lag_table(gaps: dict[str, np.ndarray], r2: np.ndarray) -> pd.DataFrame:
@@ -178,7 +192,9 @@ def plot_ablation_decodability(
     lag_table: pd.DataFrame,
     output_dir: Path,
     correlation_label: str = "Pearson r",
+    protein_lags: dict[str, np.ndarray] | None = None,
 ) -> None:
+    """Plot curves and lags; protein_lags adds one thin line per protein."""
     figure, (levels, changes, level_lags, change_lags) = plt.subplots(
         4, 1, figsize=(9.5, 13.2), layout="constrained"
     )
@@ -224,9 +240,21 @@ def plot_ablation_decodability(
         (level_lags, "level_pearson_r", "Cross-correlation of the raw curves"),
         (change_lags, "change_pearson_r", "Cross-correlation of layer-to-layer changes"),
     ):
+        if protein_lags is not None:
+            per_protein = protein_lags[column]
+            axis.plot(
+                list(LAGS), per_protein.T, color=probe["color"],
+                linewidth=0.4, alpha=0.06, zorder=1,
+            )
+            n_shown = int(np.isfinite(per_protein).any(axis=1).sum())
+            axis.text(
+                0.01, 0.03, f"Thin lines: {n_shown} proteins; bold: mean",
+                transform=axis.transAxes, fontsize=9, color="#555555",
+            )
         axis.plot(
             lag_table["r2_lag_layers"], lag_table[column],
-            marker="o", markersize=4, **probe_style,
+            marker="o", markersize=4,
+            **(probe_style | ({"color": "#0b2545", "zorder": 3} if protein_lags is not None else {})),
         )
         axis.axhline(0, color="#888888", linewidth=0.9)
         axis.axvline(0, color="#888888", linewidth=0.9)
@@ -269,7 +297,13 @@ def main() -> None:
         plot_ablation_decodability(
             ablation, gap, probes[SHARED_LINEAR],
             protein_lags[protein_lags["ablation_stem"].eq(ablation)], protein_dir,
-            correlation_label="Mean per-protein Pearson r",
+            correlation_label="Per-protein Pearson r",
+            protein_lags={
+                "level_pearson_r": protein_lag_matrix(protein_gaps[ablation], protein_r2),
+                "change_pearson_r": protein_lag_matrix(
+                    np.diff(protein_gaps[ablation], axis=1), np.diff(protein_r2, axis=1)
+                ),
+            },
         )
 
 
