@@ -1,5 +1,16 @@
 # Branch Analysis
 
+## Session: 2026-12-02 — Paper ablation figures from full-domain scores
+
+`scripts/multi_protein/regenerate_paper_ablation_figures.py` reruns thayes's
+legacy `vizfold-main` plotting scripts with only their paths changed. On the
+historical CSVs it reproduces the paper's images up to font rasterization.
+From `ablation_full_domain_v1/` it replaced the 65 JOINT and ECOD ablation
+images referenced by `main_v6` and `supplemental_v6` (Overleaf `21dcd2c`).
+The 554-protein cohort, filenames and styles are unchanged. CAMEO-only images
+were left alone because CAMEO scores did not change. Unreferenced images in
+those folders were also left alone; some came from older table versions.
+
 ## Session: 2026-12-02 — Standalone SMACOF stress main figure
 
 `generate_smacof_tm_score_figures.py` now also writes
