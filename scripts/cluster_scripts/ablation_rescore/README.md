@@ -2,8 +2,11 @@
 
 The release keeps the original experimental design, PDBs, and cohort. It
 corrects the ten ECOD experimental PDBs where an internal `TER` hid part of
-the domain from TM-align. The original structures and tables provide the
-source keys and the legacy score controls.
+the domain from TM-align. Those ten domains are discontinuous and were
+predicted as one fused chain; see
+[suspicious proteins](../../../docs/analysis/suspicious_proteins.md). The
+original structures and tables provide the source keys and the legacy score
+controls.
 
 The canonical release is flat under `/work/hdd/bfna/ikhire/ablations/`.
 `release_manifest.json` is the completion marker and lists the hashes of

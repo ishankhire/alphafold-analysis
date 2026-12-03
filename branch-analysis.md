@@ -1,5 +1,12 @@
 # Branch Analysis
 
+## Session: 2026-12-02 — Suspicious ECOD proteins
+
+The ten TER-truncated ECOD references are discontinuous domains whose segments
+OpenFold predicted as one fused chain. They and the unresolved 001312438 are
+listed in [docs/analysis/suspicious_proteins.md](docs/analysis/suspicious_proteins.md).
+The user decided to keep them and not rerun.
+
 ## Session: 2026-12-02 — Paper ablation figures from full-domain scores
 
 `scripts/multi_protein/regenerate_paper_ablation_figures.py` reruns thayes's

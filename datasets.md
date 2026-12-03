@@ -55,6 +55,8 @@ All ECOD inputs for the 400 proteins below are on Delta under
 - Alignments (MSAs and template hits): `/work/hdd/bfna/ikhire/thayes/ecod/alignments/{PROT}/{PROT}/`,
   holding `bfd_uniclust_hits.a3m`, `mgnify_hits.sto`, `uniref90_hits.sto` and
   `hhsearch_output.hhr`. The protein ID is nested twice, as on PACE.
+- Ten ECOD domains are discontinuous and were predicted as one fused chain;
+  see [suspicious proteins](docs/analysis/suspicious_proteins.md).
 
 Notes:
 
