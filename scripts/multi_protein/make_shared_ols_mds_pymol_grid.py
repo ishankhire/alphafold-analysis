@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Compose the shared-OLS PyMOL panels into the supplemental figure grid."""
+"""Compose the shared-OLS PyMOL panels into the supplemental figure grid.
+
+``SHARED_OLS_RECONSTRUCTION=smacof`` composes the SMACOF panels instead of the
+default classical-MDS ones; that variant is not copied into ``overleaf/``.
+"""
 
 from __future__ import annotations
 
@@ -21,15 +25,19 @@ import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
 
 
-EXPORT_ROOT = PROJECT_ROOT / "delta_files" / "shared_ols_mds_pdb_exports"
+RECONSTRUCTION = os.environ.get("SHARED_OLS_RECONSTRUCTION", "mds")
+if RECONSTRUCTION not in {"mds", "smacof"}:
+    raise ValueError(f"SHARED_OLS_RECONSTRUCTION must be 'mds' or 'smacof', not {RECONSTRUCTION!r}")
+RECONSTRUCTION_STEM = f"shared_ols_{RECONSTRUCTION}"
+EXPORT_ROOT = PROJECT_ROOT / "delta_files" / f"{RECONSTRUCTION_STEM}_pdb_exports"
 MANIFEST_PATH = EXPORT_ROOT / "run_manifest.json"
 PANEL_ROOT = EXPORT_ROOT / "pymol_renders"
-OUTPUT_NAME = "shared_ols_mds_structures_visualized.png"
+OUTPUT_NAME = f"{RECONSTRUCTION_STEM}_structures_visualized.png"
 CANONICAL_OUTPUT = EXPORT_ROOT / OUTPUT_NAME
 OVERLEAF_OUTPUTS = (
     PROJECT_ROOT / "overleaf" / "figures" / OUTPUT_NAME,
     PROJECT_ROOT / "overleaf" / "supplemental_figures" / OUTPUT_NAME,
-)
+) if RECONSTRUCTION == "mds" else ()
 
 COLUMNS = (
     ("SM", None),
@@ -76,7 +84,7 @@ def panel_path(protein_id: str, layer: int | None) -> Path:
     protein_dir = PANEL_ROOT / protein_id
     if layer is None:
         return protein_dir / f"{protein_id}_original_full.png"
-    return protein_dir / f"{protein_id}_shared_ols_mds_layer_{layer:02d}.png"
+    return protein_dir / f"{protein_id}_{RECONSTRUCTION_STEM}_layer_{layer:02d}.png"
 
 
 def validate_inputs(protein_ids: tuple[str, ...]) -> None:

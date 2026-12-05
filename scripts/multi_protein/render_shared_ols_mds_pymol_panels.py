@@ -10,6 +10,11 @@ panels for each protein in the completed export manifest.  It computes a
 separate union frame for each protein and reuses that exact frame across the
 six panels, so scale is comparable within a protein but not forced across
 different proteins.
+
+Set ``SHARED_OLS_RECONSTRUCTION=smacof`` before launching PyMOL to render the
+SMACOF export (``delta_files/shared_ols_smacof_pdb_exports``) instead of the
+default classical-MDS export.  The Structure Module panels always come from the
+classical-MDS export's ``aug-16-archive`` copy.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ import hashlib
 import inspect
 import json
 import math
+import os
 import struct
 import time
 import zlib
@@ -33,11 +39,16 @@ SCRIPT_PATH = Path(_EXECUTING_FRAME.f_code.co_filename).resolve()
 del _EXECUTING_FRAME
 
 PROJECT_ROOT = SCRIPT_PATH.parents[2]
-EXPORT_ROOT = PROJECT_ROOT / "delta_files" / "shared_ols_mds_pdb_exports"
+RECONSTRUCTION = os.environ.get("SHARED_OLS_RECONSTRUCTION", "mds")
+if RECONSTRUCTION not in {"mds", "smacof"}:
+    raise ValueError(f"SHARED_OLS_RECONSTRUCTION must be 'mds' or 'smacof', not {RECONSTRUCTION!r}")
+RECONSTRUCTION_STEM = f"shared_ols_{RECONSTRUCTION}"
+MDS_EXPORT_ROOT = PROJECT_ROOT / "delta_files" / "shared_ols_mds_pdb_exports"
+EXPORT_ROOT = PROJECT_ROOT / "delta_files" / f"{RECONSTRUCTION_STEM}_pdb_exports"
 MANIFEST_PATH = EXPORT_ROOT / "run_manifest.json"
 PDB_ROOT = EXPORT_ROOT / "pdb_files"
 ORIGINAL_FULL_ROOT = (
-    EXPORT_ROOT
+    MDS_EXPORT_ROOT
     / "aug-16-archive"
     / "reconstructed_pdb_files"
     / "general_base256_avg_symmetric"
@@ -170,7 +181,7 @@ def reconstructed_path(protein_id: str, layer: int) -> Path:
     return (
         PDB_ROOT
         / protein_id
-        / f"{protein_id}_shared_ols_mds_layer_{layer:02d}.pdb"
+        / f"{protein_id}_{RECONSTRUCTION_STEM}_layer_{layer:02d}.pdb"
     )
 
 
@@ -180,7 +191,7 @@ def render_output_path(protein_id: str, layer: int | None) -> Path:
         return protein_output_dir / f"{protein_id}_original_full.png"
     return (
         protein_output_dir
-        / f"{protein_id}_shared_ols_mds_layer_{layer:02d}.png"
+        / f"{protein_id}_{RECONSTRUCTION_STEM}_layer_{layer:02d}.png"
     )
 
 

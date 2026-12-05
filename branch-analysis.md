@@ -1,5 +1,72 @@
 # Branch Analysis
 
+## Session: 2026-12-04 — Geometric-consistency claims cut; stress controls to supplement
+
+Ishan no longer treats the normalized-stress trend as separate evidence: the matched-error
+controls of `smacof_error_decomposition_5fold_v1` (Gaussian and within-bin shuffled errors on
+B10, 3 draws) follow the same layerwise trend (shared linear: control 0.23 at L0 → 0.13 at L24 →
+0.14 at L30 → 0.09 at L47), while observed stress is below both controls for every protein at
+every layer (≥99.9% of protein-layers for the other probes). `generate_shared_probe_paper_figures.py`
+gained `stress_controls_panel` → `shared_probe_paper_v1/supplemental_figures/supp_figure_smacof_stress_controls_shared`
+(observed per-protein lines and mean, control means; asserts observed matches the SMACOF table).
+Overleaf commit `450f8aa`: geometric-consistency wording in intro, methods, results and discussion
+marked red with purple replacements; the stress figure moved to a new supplement section
+(`sec:stress-controls`, label `fig:supp-mds-stress` kept) adapted from the main_v4 triangle-null text.
+
+Follow-up (2026-12-04): Overleaf `dbc10ac` — `\newtext` is now dark green (`newtextgreen`, RGB 0,128,0)
+so new text is not confused with red cuts; the intro's "decodability follows a non-monotonic
+trend" became "decodability increases stage-wise" (original deleted). AGENTS.md updated to green.
+
+## Session: 2026-12-04 — SMACOF version of the ten-protein structure figure
+
+The September structure grid (`shared_ols_mds_structures_visualized.png`) shows classical-MDS + Kabsch
+reconstructions, but the paper's TM-scores now use SMACOF. Copied the shared-OLS SMACOF coordinate shards
+for layers 0/10/20/30/40/47 from Delta (`smacof_error_decomposition_5fold_v1/layer_shards/`, observed
+matrices, already Kabsch-aligned to OpenFold's final CA structure) into
+`delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/`. New
+`scripts/multi_protein/export_shared_ols_smacof_pdbs.py` writes CA-trace PDBs in the same format as the
+classical export (reference atom records, deviation B-factors, CONECT) and checks every RMSD against the
+decomposition table's `smacof_rmsd` (all 60 match). The PyMOL renderer and grid compositor take
+`SHARED_OLS_RECONSTRUCTION=smacof` (default `mds` is unchanged); the SMACOF variant is not copied into
+`overleaf/`. Rendered headless with the `pymol` conda env; output
+`delta_files/shared_ols_smacof_pdb_exports/shared_ols_smacof_structures_visualized.png`.
+
+Overleaf commit `f34c880`: `supplemental_v6.tex` `fig:mds-structures` now uses the SMACOF PNG (copied into
+`supplemental_figures/`; the classical-MDS PNG stays for the v5 drafts). Caption changes are in `\newtext`:
+"SMACOF-reconstructed", "reconstructed C$\alpha$ traces", and one sentence on the Kabsch/mirror-image superposition.
+
+## Session: 2026-12-04 — Probe main figures show per-protein lines
+
+User request: main-text Figures 7 (R2 / TM-score / spatial MAE) and 8 (stress) show a thin line per protein
+and the protein mean, with no bootstrap band. `generate_shared_probe_paper_figures.py` now draws the shared
+main figures from the committed per-protein tables (and asserts the plotted mean equals the summary mean);
+supplement all-probe figures keep bootstrap bands. Axis truncation: R2 at -1 hides 15 values from 3 proteins;
+the >=40 A MAE panel at 40 A hides 44 values from 1 protein. Overleaf commits `fac6fdf` (PDFs) and `ebc2b0b`
+(captions).
+
+## Session: 2026-12-04 — Paper reports only the shared linear probe
+
+The user decided the main text reports only the shared linear probe; the other three probes go to the
+supplement. `scripts/multi_protein/generate_shared_probe_paper_figures.py` redraws the R2, SMACOF
+TM-score, normalized stress and spatial-MAE figures from the committed bootstrap summaries (no statistics
+recomputed): shared-only main figures and all-probe supplement figures, under
+`delta_files/publication_plots/shared_probe_paper_v1/`. Overleaf commit `b805dbf` swaps the main figures to
+the `_shared` PDFs, adds `fig:supp-all-probes` to `supplemental_v6.tex`, removes per-probe qualifiers from
+Results and Discussion, and adds one sentence that the other probes qualitatively match. Abstract and
+intro probe sentences are rewritten in red for the user's review; other new text is purple (`\newtext`).
+The paper clone's local `AGENTS.md` (git-excluded) now says to keep the user's wording and to color new text.
+
+## Session: 2026-12-04 — main_v6 distance-probe methods tightened
+
+Overleaf commit `c1d38a0` (`main_v6.tex`, Methods "Distance Probes and Geometric Consistency"): the user is
+refocusing the paper on the shared linear probe, with the other three probes in the supplement. Typos fixed;
+the probe is now stated as OLS with an intercept and training-fold feature standardization; the per-protein
+probe is noted as evaluated on held-out pairs and XGBoost as nonlinear; "closely matched" became "showed the
+same qualitative trends". The cohort paragraph is now one sentence (552 proteins, zero-recycle TM-score > 0.7
+against the experimental structure) pointing to a new `\label{subsec:data}`. The cohort-representativeness
+caveat was dropped because the Discussion covers limitations. Superseded commented-out probe paragraphs and
+the stale `\ishan{}` note were deleted. Results still describe all four probes equally; that is left for later.
+
 ## Session: 2026-12-02 — Suspicious ECOD proteins
 
 The ten TER-truncated ECOD references are discontinuous domains whose segments

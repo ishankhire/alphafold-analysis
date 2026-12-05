@@ -1,0 +1,59 @@
+{
+  "analysis_name": "shared_ols_smacof_pdb_export",
+  "run_status": "complete",
+  "completed_at": "2026-12-04T22:41:37.915805+00:00",
+  "probe": "shared_ols_base256",
+  "protein_ids": [
+    "7b3a_A",
+    "7dkk_A",
+    "7dq9_A",
+    "7ebt_B",
+    "7f6e_B",
+    "7kdx_B",
+    "7mro_A",
+    "7pbk_A",
+    "7tbs_A",
+    "7tkv_A"
+  ],
+  "layers": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    47
+  ],
+  "reconstruction": "metric_smacof_from_classical_mds_start_rel_tol_1e-10",
+  "alignment": "kabsch_to_final_openfold_ca_better_of_z_reflections",
+  "tm_score": "TMscore program, fixed correspondence, best of mirror images (from decomposition table)",
+  "delta_source": "/work/hdd/bfna/ikhire/diagnostic_experiments/smacof_error_decomposition_5fold_v1/layer_shards",
+  "coordinate_sources": {
+    "layer_00": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_00.npz",
+      "sha256": "2bcfb2c018d910b4fcc0926aee5c06bdd5e6a56fc9d67e848982455b9b38c50f"
+    },
+    "layer_10": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_10.npz",
+      "sha256": "0fc0bc26f4b58042fb14e679c3e0fa3bec2a7a807ad29ee63731f1365468613d"
+    },
+    "layer_20": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_20.npz",
+      "sha256": "1e23266e08ddc04bd5dee64697087ab177d081cb3e92db7147f7b1c31d758a67"
+    },
+    "layer_30": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_30.npz",
+      "sha256": "79a951f7520d4dc6f28678a81991b6b3e844776d120b123485517d0f9371fd72"
+    },
+    "layer_40": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_40.npz",
+      "sha256": "c88f50d21ce7687f2ca7025b2f37dd343e95294312660bffbf94864b19895792"
+    },
+    "layer_47": {
+      "path": "delta_files/shared_ols_smacof_pdb_exports/smacof_coordinates/smacof_coordinates_layer_47.npz",
+      "sha256": "92f1f8f4de8fdb81bc4ba4ea8741f55db8c03ef2f239d0b6f52a54bad29fa386"
+    }
+  },
+  "reference_pdb_source": "delta_files/shared_ols_mds_pdb_exports/pdb_files",
+  "reconstructed_pdb_layout": "pdb_files/<protein_id>/<protein_id>_shared_ols_smacof_layer_<layer>.pdb",
+  "rmsd_checked_against": "delta_files/diagnostic_experiments/smacof_error_decomposition_5fold_v1/tables/decomposition_per_protein.csv.gz"
+}
